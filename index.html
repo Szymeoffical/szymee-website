@@ -43,6 +43,7 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
 .window-body p{margin:5px 0 12px}
 .window-body input{width:100%;padding:10px;background:#eef0df;border:1px solid #646b55;color:#20251d}
 .window-body button{background:#304b2e;color:#e1f1d7;border:1px solid #1e351e;padding:9px 13px;cursor:pointer;margin-top:8px}
+.browser-toolbar{display:flex;gap:6px;align-items:center;margin-bottom:10px}.browser-toolbar button{margin:0;padding:8px 10px}.browser-toolbar input{flex:1;min-width:0}.browser-page{background:#e8e4d3;border:1px solid #77715e;min-height:210px;padding:18px;color:#292b22}.browser-page h2{color:#344c30;border-bottom:2px solid #9a956f;padding-bottom:8px}.browser-page .web-small{font-size:10px;color:#666;margin-top:18px}.browser-status{font-size:10px;color:#5d5c4d;margin-top:8px;display:flex;justify-content:space-between}
 .terminal-output{background:#071007;color:#a8d994;padding:12px;min-height:110px;white-space:pre-wrap;margin-top:12px}
 .taskbar{height:42px;background:#c9c1a8;color:#25271f;display:flex;align-items:center;justify-content:space-between;padding:5px 10px;gap:8px}
 .start-button{background:#e3dcc5;border:1px solid #77715e;color:#28291f;padding:7px 12px;font-weight:bold;cursor:pointer}
@@ -81,11 +82,32 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
   <section class="desktop" id="desktop" hidden>
    <div class="desktop-head"><span>EDISON OS 1.96</span><span>UŻYTKOWNIK: GUEST</span></div>
    <div class="desktop-area">
+    <button class="desktop-icon" onclick="openWindow('browserWindow')"><span class="glyph">🌐</span>EDISON WEB</button>
     <button class="desktop-icon" onclick="openWindow('terminalWindow')"><span class="glyph">▣</span>TERMINAL</button>
     <button class="desktop-icon" onclick="openWindow('systemWindow')"><span class="glyph">⚙</span>USTAWIENIA</button>
     <button class="desktop-icon" onclick="openWindow('signalWindow')"><span class="glyph">◉</span>SYGNAŁ</button>
     <button class="desktop-icon" onclick="openWindow('helpWindow')"><span class="glyph">?</span>POMOC</button>
     <button class="desktop-icon" onclick="openWindow('cameraWindow')"><span class="glyph">📷</span>CAMERA <span style="font-size:9px;color:#f28a35">[LOCKED]</span></button>
+    <div class="window" id="browserWindow" hidden>
+     <div class="window-title"><span>EDISON WEB 1.0</span><button onclick="closeWindow('browserWindow')">×</button></div>
+     <div class="window-body">
+      <div class="browser-toolbar">
+       <button onclick="browserBack()" title="Wstecz">◀</button>
+       <button onclick="browserHome()" title="Strona startowa">⌂</button>
+       <input id="browserAddress" value="edison.local" aria-label="Adres strony" autocomplete="off">
+       <button onclick="browserGo()">IDŹ</button>
+      </div>
+      <div class="browser-page" id="browserPage">
+       <div style="font-size:10px;letter-spacing:2px;color:#8a6135">EDISON NETWORK // LOCAL WEB</div>
+       <h2>WITAMY W EDISON WEB</h2>
+       <p>Wewnętrzna sieć informacyjna Edison School.</p>
+       <p>Wpisz adres w pasku powyżej, aby przejść do witryny.</p>
+       <p><b>Dostępne adresy:</b><br>edison.local<br>student.local<br>unknown.local</p>
+       <div class="web-small">EDISON WEB 1.0 // POŁĄCZENIE LOKALNE</div>
+      </div>
+      <div class="browser-status"><span id="browserStatus">GOTOWY</span><span>EDISON NETWORK</span></div>
+     </div>
+    </div>
     <div class="window" id="terminalWindow" hidden>
      <div class="window-title"><span>TERMINAL.EXE</span><button onclick="closeWindow('terminalWindow')">×</button></div>
      <div class="window-body"><div>EDISON OS COMMAND LINE<br>Wpisz HELP, aby wyświetlić polecenia.</div><div class="terminal-output" id="terminalOutput">> SYSTEM GOTOWY.<br>> OCZEKIWANIE NA POLECENIE...</div><input id="command" placeholder="Wpisz polecenie..." autocomplete="off"><button onclick="runCommand()">WYKONAJ</button></div>
@@ -146,6 +168,28 @@ const commands={
  'LAST ENTRY':'LAST ENTRY\nRECORD DAMAGED\nDATE: --/--/----\nCONTENT: UNAVAILABLE',
  UNKNOWN:'UNKNOWN ENTRY\nNO MATCH FOUND\nSIGNAL STILL ACTIVE'
 };;
+
+const browserPages={
+ 'edison.local': '<div style="font-size:10px;letter-spacing:2px;color:#8a6135">EDISON SCHOOL // OFICJALNA WITRYNA</div><h2>EDISON SCHOOL</h2><p>Witamy na oficjalnej stronie Edison School.</p><p>Placówka edukacyjna założona w 1960 roku przez Edwarda Edisona.</p><p><b>Nasza misja:</b> zapewnić każdemu uczniowi bezpieczne miejsce do nauki i rozwoju.</p><div class="web-small">OSTATNIA AKTUALIZACJA: 14.09.1996</div>',
+ 'student.local': '<div style="font-size:10px;letter-spacing:2px;color:#8a6135">EDISON SCHOOL // STREFA UCZNIA</div><h2>PORTAL UCZNIA</h2><p>Witaj w szkolnym portalu informacyjnym.</p><p>Ogłoszenia: brak nowych komunikatów.</p><p>Plan zajęć: dane chwilowo niedostępne.</p><div class="web-small">DOSTĘP: PUBLICZNY // MODUŁY UCZNIA W PRZYGOTOWANIU</div>',
+ 'unknown.local': '<div style="font-size:10px;letter-spacing:2px;color:#a34b35">UNKNOWN NETWORK // ERROR 404</div><h2>STRONA NIE ZNALEZIONA</h2><p>Żądany adres nie znajduje się w indeksie Edison Network.</p><p style="color:#9a4b2d">BŁĄD: ŹRÓDŁO NIEZNANE</p><p>Połączenie zostało przerwane.</p><div class="web-small">TRACE: 00-00-?? // STATUS: LISTENING</div>'
+};
+let browserHistory=[];
+let browserIndex=-1;
+function browserNavigate(address,save=true){
+ const a=address.trim().toLowerCase().replace(/^https?:\\/\\//,'').replace(/\\/$/,'');
+ const page=document.getElementById('browserPage');
+ const status=document.getElementById('browserStatus');
+ if(!a)return;
+ document.getElementById('browserAddress').value=a;
+ if(save){browserHistory=browserHistory.slice(0,browserIndex+1);browserHistory.push(a);browserIndex=browserHistory.length-1;}
+ page.innerHTML=browserPages[a]||'<div style="font-size:10px;color:#a34b35">EDISON WEB // CONNECTION ERROR</div><h2>NIE MOŻNA OTWORZYĆ STRONY</h2><p>Adres nie istnieje w lokalnej sieci Edison Network.</p><p>Sprawdź adres i spróbuj ponownie.</p><div class="web-small">DNS ERROR // LOCAL NETWORK ONLY</div>';
+ status.textContent=browserPages[a]?'POŁĄCZONO: '+a.toUpperCase():'BŁĄD POŁĄCZENIA';
+}
+function browserGo(){browserNavigate(document.getElementById('browserAddress').value)}
+function browserHome(){browserNavigate('edison.local')}
+function browserBack(){if(browserIndex>0){browserIndex--;browserNavigate(browserHistory[browserIndex],false)}}
+
 function runCommand(){const i=document.getElementById('command');const o=document.getElementById('terminalOutput');const c=i.value.trim().toUpperCase();i.value='';if(c==='DELETE @'){o.textContent='> DELETE @\nWARNING: SYSTEM DELETION REQUESTED...';document.getElementById('command').disabled=true;document.querySelector('#terminalWindow .window-body button').disabled=true;setTimeout(()=>{document.getElementById('desktop').hidden=true;document.getElementById('deleteScreen').hidden=false;},1400);return;}o.textContent='> '+c+'\n'+(Object.prototype.hasOwnProperty.call(commands,c)?commands[c]:'BŁĄD: NIEZNANE POLECENIE.');}
 document.getElementById('command').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand()});
 </script>
