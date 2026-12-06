@@ -122,10 +122,10 @@ document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='E
 function openWindow(id){document.getElementById(id).hidden=false}
 function closeWindow(id){document.getElementById(id).hidden=true}
 const commands={
- HELP:'DOSTĘPNE KOMENDY: HELP / STATUS / CLEAR / VERSION / 1960 / 1976 / 001 / 004 / 005 / 006 / 007 / CAMERA / SIGNAL',
+ HELP:'DOSTĘPNE KOMENDY: HELP / STATUS / CLEAR / TIME / DATE / VERSION / 1960 / 1976 / 001 / 004 / 005 / 006 / 007 / CAMERA / SIGNAL',
  STATUS:'SYSTEM: ONLINE\nUSER: GUEST\nACCESS: LIMITED\nUNKNOWN SIGNAL: DETECTED',
  CLEAR:'',
- TIME:'CURRENT SYSTEM TIME\\n'+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),\n VERSION:'EDISON OS\nVERSION: 1.96\nBUILD: CHAPTER 1',
+ TIME:'CURRENT SYSTEM TIME\\n'+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),\n DATE:'SYSTEM DATE: 20.03.2000',\n VERSION:'EDISON OS\nVERSION: 1.96\nBUILD: CHAPTER 1',
  '1960':'EDISON SCHOOL\nROK ZAŁOŻENIA: 1960\nZAŁOŻYCIEL: EDWARD EDISON',
  '1976':'ARCHIWUM: 1976\nDYREKTOR: ROBERT HALDEN\nWPIS O EKSPERYMENCIE: 20.03.1976\nDALSZE DANE: ACCESS RESTRICTED',
  '001':'IDENTYFIKATOR: 001\nSTATUS: NIE MOŻNA ODCZYTAĆ PEŁNYCH DANYCH',
