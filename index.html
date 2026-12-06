@@ -67,7 +67,12 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
   <section class="login" id="login" hidden>
    <div style="font-size:10px;letter-spacing:3px;color:#f28a35">EDISON OS // USER AUTHENTICATION</div>
    <h1>WITAJ PONOWNIE</h1>
-   <p>Ten komputer jest zabezpieczony. Wprowadź hasło dostępu do systemu Rozdziału 1.</p>
+   <p>Wybierz konto użytkownika i wprowadź hasło dostępu.</p>
+   <label for="account">KONTO UŻYTKOWNIKA</label>
+   <select id="account" style="width:100%;padding:13px;background:#020702;border:1px solid #527349;color:#c3e9b3;outline:none">
+    <option value="GUEST">GUEST // STANDARD USER</option>
+    <option value="EDWARD">EDWARD EDISON // SYSTEM ADMINISTRATOR [LOCKED]</option>
+   </select>
    <label for="password">HASŁO SYSTEMOWE</label>
    <input id="password" type="password" placeholder="••••••" autocomplete="off">
    <button class="action" onclick="login()">ZALOGUJ</button>
@@ -112,7 +117,7 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
 </div>
 <script>
 function showLogin(){document.getElementById('boot').hidden=true;document.getElementById('login').hidden=false;document.getElementById('password').focus()}
-function login(){const p=document.getElementById('password');const e=document.getElementById('error');if(p.value.trim().toUpperCase()==='CH1'){document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;}else{e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus()}}
+function login(){const p=document.getElementById('password');const e=document.getElementById('error');const account=document.getElementById('account').value;if(account==='EDWARD'){e.textContent='ACCESS DENIED // ACCOUNT INACTIVE // ADMINISTRATOR CREDENTIALS UNKNOWN';p.value='';p.focus();return;}if(p.value.trim().toUpperCase()==='CH1'){document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;}else{e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus()}}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function openWindow(id){document.getElementById(id).hidden=false}
 function closeWindow(id){document.getElementById(id).hidden=true}
