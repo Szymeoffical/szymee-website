@@ -72,7 +72,7 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
    <label for="account">KONTO UŻYTKOWNIKA</label>
    <select id="account" style="width:100%;padding:13px;background:#020702;border:1px solid #527349;color:#c3e9b3;outline:none">
     <option value="GUEST">GUEST // STANDARD USER</option>
-    <option value="EDWARD">EDWARD EDISON // SYSTEM ADMINISTRATOR [LOCKED]</option>
+    <option value="EDWARD">EDWARD EDISON // ARCHIVED ADMINISTRATOR</option>
    </select>
    <label for="password">HASŁO SYSTEMOWE</label>
    <input id="password" type="password" placeholder="••••••" autocomplete="off">
@@ -80,7 +80,7 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
    <div class="error" id="error"></div>
   </section>
   <section class="desktop" id="desktop" hidden>
-   <div class="desktop-head"><span>EDISON OS 1.96</span><span>UŻYTKOWNIK: GUEST</span></div>
+   <div class="desktop-head"><span>EDISON OS 1.96</span><span id="desktopUser">UŻYTKOWNIK: GUEST</span></div>
    <div class="desktop-area">
     <button class="desktop-icon" onclick="openWindow('browserWindow')"><span class="glyph">🌐</span>EDISON WEB</button>
     <button class="desktop-icon" onclick="openWindow('terminalWindow')"><span class="glyph">▣</span>TERMINAL</button>
@@ -124,6 +124,21 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
      <div class="window-title"><span>POMOC SYSTEMOWA</span><button onclick="closeWindow('helpWindow')">×</button></div>
      <div class="window-body"><b>EDISON OS // POMOC</b><p>Wybierz ikonę na pulpicie, aby uruchomić program.</p><p>Terminal przyjmuje komendy systemowe. Nie wszystkie polecenia są dostępne.</p><button onclick="closeWindow('helpWindow')">ZAMKNIJ</button></div>
     </div>
+<button class="desktop-icon" id="archiveIcon" onclick="openWindow('documentsWindow')" hidden><span class="glyph">🗄️</span>ARCHIWUM<br>EDISONA</button>
+    <div class="window" id="documentsWindow" hidden>
+     <div class="window-title"><span>EDWARD EDISON // DOCUMENT ARCHIVE</span><button onclick="closeWindow('documentsWindow')">×</button></div>
+     <div class="window-body">
+      <b>PRIVATE DOCUMENTS // ACCOUNT: EDWARD_EDISON</b>
+      <p>Archiwum osobiste dyrektora. Ostatnia synchronizacja: 1971.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+       <button onclick="showDocument('diary')">📄 EDWARD_DIARY.txt</button>
+       <button onclick="showDocument('history')">📄 SCHOOL_HISTORY.dat</button>
+       <button onclick="showDocument('file001')">🔒 FILE_001.dat</button>
+       <button onclick="showDocument('lastlogin')">📄 LAST_LOGIN.log</button>
+      </div>
+      <div class="terminal-output" id="documentViewer" style="margin-top:14px;color:#a8d994">WYBIERZ DOKUMENT, ABY OTWORZYĆ.</div>
+     </div>
+    </div>
     <div class="window" id="cameraWindow" hidden>
      <div class="window-title"><span>CAMERA.EXE</span><button onclick="closeWindow('cameraWindow')">×</button></div>
      <div class="window-body"><b>CAMERA SYSTEM</b><p style="color:#9a4b2d">ACCESS DENIED // SYSTEM LOCKED</p><p>Monitoring Edison School jest obecnie niedostępny.</p><p>Wymagany dostęp: CHAPTER 1 RELEASE</p><p>STATUS: WAITING FOR AUTHORIZATION</p><button onclick="closeWindow('cameraWindow')">ZAMKNIJ</button></div>
@@ -142,7 +157,23 @@ let systemSeconds=8*60*60;
 function updateSystemClock(){const h=String(Math.floor(systemSeconds/3600)%24).padStart(2,'0');const m=String(Math.floor(systemSeconds/60)%60).padStart(2,'0');const s=String(systemSeconds%60).padStart(2,'0');const clock=document.getElementById('clock');if(clock)clock.textContent='20.03.1996  '+h+':'+m+':'+s;systemSeconds=(systemSeconds+1)%86400;}
 setInterval(updateSystemClock,1000);
 function showLogin(){document.getElementById('boot').hidden=true;document.getElementById('login').hidden=false;document.getElementById('password').focus()}
-function login(){const p=document.getElementById('password');const e=document.getElementById('error');const account=document.getElementById('account').value;if(account==='EDWARD'){e.textContent='ACCESS DENIED // ACCOUNT INACTIVE // ADMINISTRATOR CREDENTIALS UNKNOWN';p.value='';p.focus();return;}if(p.value.trim().toUpperCase()==='CH1'){document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;}else{e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus()}}
+let currentUser='GUEST';
+function login(){
+ const p=document.getElementById('password'),e=document.getElementById('error'),account=document.getElementById('account').value,pass=p.value.trim().toUpperCase();
+ const valid=(account==='GUEST'&&pass==='CH1')||(account==='EDWARD'&&pass==='EDISON1960');
+ if(valid){currentUser=account;document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;document.getElementById('desktopUser').textContent='UŻYTKOWNIK: '+(account==='EDWARD'?'EDWARD EDISON':'GUEST');document.getElementById('archiveIcon').hidden=account!=='EDWARD';return;}
+ e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus();
+}
+function showDocument(id){
+ if(currentUser!=='EDWARD')return;
+ const docs={
+ diary:'PERSONAL DOCUMENT // 20.03.1971\\n\\nEdison School continues to grow. I am proud of what we have achieved since 1960.\\nEvery child deserves a place where they can learn and feel safe.\\n\\nI hope this school will remain a wonderful place for many years.\\n\\n- Edward Edison',
+ history:'EDISON SCHOOL // HISTORY DATABASE\\n\\n1960 - Edison School founded.\\n1960 - Edward Edison becomes first director.\\n1971 - Last recorded activity of Edward Edison.\\n1976 - New director: Robert Halden.\\n\\nEND OF RECORD.',
+ file001:'RESTRICTED DOCUMENT // FILE_001\\n\\nSUBJECT: 001\\nSTATUS: INCOMPLETE\\n\\nThe original record is damaged.\\nAdditional information unavailable.\\n\\nACCESS LEVEL: ADMINISTRATOR\\nREFERENCE: 20.03.1976',
+ lastlogin:'EDISON OS // AUTHENTICATION LOG\\n\\nUSER: EDWARD_EDISON\\nLAST LOGIN: 1971\\nACCOUNT STATUS: ARCHIVED\\nSESSION: TERMINATED\\n\\nNO FURTHER ACTIVITY RECORDED.'
+ };
+ document.getElementById('documentViewer').textContent=docs[id]||'FILE ERROR';
+}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function openWindow(id){document.getElementById(id).hidden=false}
 function closeWindow(id){document.getElementById(id).hidden=true}
