@@ -117,13 +117,25 @@ document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='E
 function openWindow(id){document.getElementById(id).hidden=false}
 function closeWindow(id){document.getElementById(id).hidden=true}
 const commands={
- HELP:'DOSTĘPNE KOMENDY: HELP / STATUS / 1960 / 1981 / 001 / CLEAR',
+ HELP:'DOSTĘPNE KOMENDY: HELP / STATUS / CLEAR / VERSION / 1960 / 1976 / 001 / 004 / 005 / 006 / 007 / CAMERA / SIGNAL',
  STATUS:'SYSTEM: ONLINE\nUSER: GUEST\nACCESS: LIMITED\nUNKNOWN SIGNAL: DETECTED',
- '1960':'ROK ROZPOZNANY.\nEDISON SCHOOL // REJESTR ZAŁOŻENIA.',
- '1981':'ROK ROZPOZNANY.\nROBOT’S COMPANY // WPIS ODNALEZIONY.',
- '001':'IDENTYFIKATOR 001\nSTATUS: NIE MOŻNA ODCZYTAĆ DANYCH.',
- CLEAR:''
-};
+ CLEAR:'',
+ VERSION:'EDISON OS\nVERSION: 1.96\nBUILD: CHAPTER 1',
+ '1960':'EDISON SCHOOL\nROK ZAŁOŻENIA: 1960\nZAŁOŻYCIEL: EDWARD EDISON',
+ '1976':'ARCHIWUM: 1976\nDYREKTOR: ROBERT HALDEN\nWPIS O EKSPERYMENCIE: 20.03.1976\nDALSZE DANE: ACCESS RESTRICTED',
+ '001':'IDENTYFIKATOR: 001\nSTATUS: NIE MOŻNA ODCZYTAĆ PEŁNYCH DANYCH',
+ '004':'IDENTYFIKATOR: 004\nPRZEDMIOT: WYCHOWANIE FIZYCZNE\nSTATUS: DANE NIEKOMPLETNE',
+ '005':'IDENTYFIKATOR: 005\nPRZEDMIOT: MATEMATYKA\nSTATUS: DANE NIEKOMPLETNE',
+ '006':'IDENTYFIKATOR: 006\nPRZEDMIOT: GEOGRAFIA\nSTATUS: DANE NIEKOMPLETNE',
+ '007':'IDENTYFIKATOR: 007\nPRZEDMIOT: BIOLOGIA\nSTATUS: DANE NIEKOMPLETNE',
+ CAMERA:'CAMERA SYSTEM\nSTATUS: LOCKED\nACCESS AVAILABLE AFTER CHAPTER 1 RELEASE',
+ SIGNAL:'SIGNAL DETECTED\nSOURCE: UNKNOWN\nSTATUS: MONITORING',
+ EDISON:'EDWARD EDISON\nFOUNDER OF EDISON SCHOOL\nFOUNDATION YEAR: 1960',
+ SCHOOL:'EDISON SCHOOL\nSTATUS: CLOSED\nPUBLIC REASON: FINANCIAL PROBLEMS',
+ STUDENT:'STUDENT DATABASE\nACCESS: RESTRICTED\nPLEASE CONTACT SCHOOL ADMINISTRATION',
+ 'LAST ENTRY':'LAST ENTRY\nRECORD DAMAGED\nDATE: --/--/----\nCONTENT: UNAVAILABLE',
+ UNKNOWN:'UNKNOWN ENTRY\nNO MATCH FOUND\nSIGNAL STILL ACTIVE'
+};;
 function runCommand(){const i=document.getElementById('command');const o=document.getElementById('terminalOutput');const c=i.value.trim().toUpperCase();i.value='';if(c==='DELETE @'){o.textContent='> DELETE @\nWARNING: SYSTEM DELETION REQUESTED...';document.getElementById('command').disabled=true;document.querySelector('#terminalWindow .window-body button').disabled=true;setTimeout(()=>{document.getElementById('desktop').hidden=true;document.getElementById('deleteScreen').hidden=false;},1400);return;}o.textContent='> '+c+'\n'+(Object.prototype.hasOwnProperty.call(commands,c)?commands[c]:'BŁĄD: NIEZNANE POLECENIE.');}
 document.getElementById('command').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand()});
 </script>
