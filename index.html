@@ -42,6 +42,15 @@ h1 span{color:var(--orange)}
 .file h3{font-size:17px;margin:15px 0 8px}
 .file p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
 .file button,.terminal button{border:1px solid #8a481d;background:#201207;color:var(--pale);padding:10px 13px;font-size:10px;letter-spacing:2px;cursor:pointer}
+.file-terminal{grid-column:span 1}
+.file-terminal .terminal{width:100%;margin-top:12px;padding:14px}
+.file-terminal .entry{flex-direction:column}
+.document-view{border:1px solid #465b40;background:#080d07;padding:24px;margin-top:18px}
+.document-view h3{color:var(--pale);letter-spacing:2px}
+.document-view p{color:#a7ad9f;line-height:1.8;font-size:13px}
+.document-view button{border:1px solid #8a481d;background:#201207;color:var(--pale);padding:10px 13px;font-size:10px;letter-spacing:2px;cursor:pointer}
+[hidden]{display:none!important}
+
 .file button:hover,.terminal button:hover{background:#46230c;color:#fff}
 .terminal{border:1px solid #465b40;background:#050805;padding:22px;margin-top:25px;box-shadow:inset 0 0 35px #29422518}
 .terminal-title{font-size:11px;color:var(--green);letter-spacing:3px;margin-bottom:15px}
@@ -76,7 +85,45 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 <section class="archive" id="archive">
 <div class="archive-head"><strong>ROOT DIRECTORY // ARCHIVE_01</strong><span class="stamp">RESTRICTED ACCESS</span></div>
 <h2>UKRYTE <span style="color:var(--orange)">DOKUMENTY</span></h2>
-<p class="archive-intro">Katalog jest obecnie niedostępny. Nowe materiały i wskazówki pojawią się w archiwum w kolejnych aktualizacjach.</p>
+<p class="archive-intro">Trzy odzyskane elementy archiwum. Dwa dokumenty zawierają niekompletne dane. Trzeci plik nie przypomina zwykłego dokumentu.</p>
+<div class="files">
+  <article class="file">
+    <div class="file-id">FILE_001 // EDISON</div>
+    <h3>Rejestr szkoły</h3>
+    <p>Niekompletny wpis dotyczący powstania Edison School. Klucz to rok założenia placówki.</p>
+    <button type="button" onclick="openFile('doc001')">OTWÓRZ PONOWNIE</button>
+  </article>
+  <article class="file">
+    <div class="file-id">FILE_002 // COMPANY</div>
+    <h3>Nowy podmiot</h3>
+    <p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p>
+    <button type="button" onclick="openFile('doc002')">OTWÓRZ DOKUMENT</button>
+  </article>
+  <article class="file file-terminal">
+    <div class="file-id">FILE_003 // UNKNOWN</div>
+    <h3>Nieznany sygnał</h3>
+    <p>Plik nie zawiera dokumentu. Zawiera aktywne połączenie.</p>
+    <div class="terminal" id="terminal">
+      <div class="terminal-title">UNKNOWN // LIVE INPUT</div>
+      <div class="entry"><input id="terminalInput" type="text" autocomplete="off" placeholder="WPROWADŹ KOD..."><button type="button" onclick="runTerminal()">WYŚLIJ</button></div>
+      <div class="output" id="terminalOutput">> POŁĄCZENIE OCZEKUJE.\n> WPISZ HELP, ABY SPRAWDZIĆ DOSTĘPNE POLECENIA.</div>
+    </div>
+  </article>
+</div>
+<div class="document-view" id="doc001" hidden>
+  <div class="terminal-title">FILE_001 // EDISON // RECOVERED DOCUMENT</div>
+  <h3>Rejestr szkoły</h3>
+  <p>Niekompletny wpis dotyczący powstania Edison School.</p>
+  <p class="progress">WYMAGANY KLUCZ: ROK ZAŁOŻENIA PLACÓWKI</p>
+  <button type="button" onclick="closeFiles()">ZAMKNIJ DOKUMENT</button>
+</div>
+<div class="document-view" id="doc002" hidden>
+  <div class="terminal-title">FILE_002 // COMPANY // RECOVERED DOCUMENT</div>
+  <h3>Nowy podmiot</h3>
+  <p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p>
+  <p class="progress">WYMAGANY KLUCZ: ROK ZAŁOŻENIA FIRMY</p>
+  <button type="button" onclick="closeFiles()">ZAMKNIJ DOKUMENT</button>
+</div>
 </section>
 <section class="bottom" id="about">
 <article><div class="section-label">SYSTEM NOTE // 001</div><h3>O ARCHIWUM</h3><p>Archiwum będzie rozwijane wraz z kolejnymi projektami Szymee. Nowe wpisy, pliki i zagadki mogą pojawiać się bez wcześniejszego ogłoszenia.</p></article>
@@ -85,5 +132,35 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 </main>
 <footer><span>© SZYmee // INTERACTIVE ARCHIVE</span><span>CONNECTION LOGGED // SZ-001</span></footer>
 
-</body>
+
+<script>
+function openFile(id){
+  closeFiles();
+  const panel=document.getElementById(id);
+  if(panel){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function closeFiles(){
+  document.getElementById('doc001').hidden=true;
+  document.getElementById('doc002').hidden=true;
+}
+function runTerminal(){
+  const input=document.getElementById('terminalInput');
+  const output=document.getElementById('terminalOutput');
+  const code=input.value.trim().toUpperCase();
+  const replies={
+    'HELP':'> DOSTĘPNE POLECENIA: HELP / STATUS / 1960 / 1981 / 001',
+    'STATUS':'> FILE_003: ACTIVE\n> ŹRÓDŁO SYGNAŁU: UNKNOWN\n> POŁĄCZENIE NIEZIDENTYFIKOWANE.',
+    '1960':'> KLUCZ ROZPOZNANY.\n> FILE_001 // EDISON: POWIĄZANIE POTWIERDZONE.',
+    '1981':'> KLUCZ ROZPOZNANY.\n> FILE_002 // COMPANY: POWIĄZANIE POTWIERDZONE.',
+    '001':'> IDENTYFIKATOR ROZPOZNANY.\n> OSTRZEŻENIE: DANE NIEKOMPLETNE.'
+  };
+  output.textContent=replies[code]||'> BŁĄD: NIEZNANY KOD.\n> BRAK DOSTĘPU.';
+  input.value='';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const input=document.getElementById('terminalInput');
+  if(input) input.addEventListener('keydown',e=>{if(e.key==='Enter')runTerminal();});
+});
+</script>
+\n</body>
 </html>
