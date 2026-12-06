@@ -3,230 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080907">
-<title>SZYmee // ARCHIVE TERMINAL</title>
+<meta name="theme-color" content="#171912">
+<title>EDISON OS // SZYmee</title>
 <style>
-:root{--bg:#080907;--panel:#10130f;--line:#35412f;--orange:#ff7417;--pale:#ffc18d;--green:#a4c99b;--muted:#879080;--white:#e8e9df}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Consolas,"Courier New",monospace;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,#fff0 0px,#fff0 3px,#ffffff08 4px);opacity:.28}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#090b08;position:sticky;top:0;z-index:10}
-.brand{font-weight:bold;letter-spacing:5px;color:var(--orange);font-size:20px}
-.brand small{color:var(--muted);font-size:10px;letter-spacing:2px;margin-left:10px}
-nav{display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:2px;color:var(--muted)}
-nav a:hover,.textlink:hover{color:var(--orange)}
-main{max-width:1180px;margin:auto;padding:35px 5vw 90px}
-.systemline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--green);font-size:11px;letter-spacing:2px;border-bottom:1px dashed var(--line);padding:0 0 16px}
-.blink{color:var(--orange);animation:blink 1.4s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-.hero{padding:clamp(55px,10vw,125px) 0 70px;max-width:900px}
-.kicker{font-size:12px;color:var(--orange);letter-spacing:5px}
-h1{font-size:clamp(48px,10vw,112px);line-height:.88;letter-spacing:-7px;margin:22px 0;color:var(--white);font-weight:900}
-h1 span{color:var(--orange)}
-.hero p{max-width:650px;color:#a8ad9f;line-height:1.9;font-size:14px}
-.hero .prompt{color:var(--green);font-size:12px;letter-spacing:1px;margin-top:30px}
-.section-label{color:var(--orange);font-size:11px;letter-spacing:4px;margin-bottom:14px}
-.archive{border:1px solid var(--line);background:linear-gradient(135deg,#11150f,#0a0c09 70%);padding:clamp(20px,4vw,42px);position:relative}
-.archive:before{content:"";position:absolute;top:-1px;left:25px;width:110px;height:2px;background:var(--orange)}
-.archive-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
-.archive-head strong{font-size:13px;letter-spacing:3px;color:var(--pale)}
-.stamp{border:1px solid #74401e;color:var(--orange);padding:7px 10px;font-size:10px;letter-spacing:2px}
-.archive h2{font-size:clamp(27px,5vw,48px);margin:28px 0 10px;letter-spacing:-2px}
-.archive-intro{max-width:740px;color:#a7ad9f;line-height:1.8;font-size:13px}
-.files{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
-.file{border:1px solid #303a2b;background:#0b0e0a;padding:20px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}
-.file-id{font-size:10px;color:var(--orange);letter-spacing:2px}
-.file h3{font-size:17px;margin:15px 0 8px}
-.file p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
-.file button,.terminal button{border:1px solid #8a481d;background:#201207;color:var(--pale);padding:10px 13px;font-size:10px;letter-spacing:2px;cursor:pointer}
-.file-terminal{grid-column:span 1}
-.file-terminal .terminal{width:100%;margin-top:12px;padding:14px}
-.file-terminal .entry{flex-direction:column}
-.document-view{border:1px solid #465b40;background:#080d07;padding:24px;margin-top:18px}
-.document-view h3{color:var(--pale);letter-spacing:2px}
-.document-view p{color:#a7ad9f;line-height:1.8;font-size:13px}
-.document-view button{border:1px solid #8a481d;background:#201207;color:var(--pale);padding:10px 13px;font-size:10px;letter-spacing:2px;cursor:pointer}
-[hidden]{display:none!important}
-
-.file button:hover,.terminal button:hover{background:#46230c;color:#fff}
-.terminal{border:1px solid #465b40;background:#050805;padding:22px;margin-top:25px;box-shadow:inset 0 0 35px #29422518}
-.terminal-title{font-size:11px;color:var(--green);letter-spacing:3px;margin-bottom:15px}
-.entry{display:flex;gap:10px}
-.entry input{min-width:0;flex:1;background:#0b100a;border:1px solid #42533b;color:#c5e0bb;padding:14px;outline:none}
-.entry input:focus{border-color:var(--green)}
-.output{min-height:90px;white-space:pre-wrap;line-height:1.8;color:var(--green);font-size:13px;margin-top:18px}
-.progress{border-top:1px dashed #34432f;padding-top:12px;color:#778a70;font-size:10px;letter-spacing:2px}
-.note{font-size:10px;color:#6d7568;line-height:1.7;margin-top:18px}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:55px}
-.bottom article{border-top:1px solid var(--line);padding:20px 0}
-.bottom h3{font-size:13px;color:var(--orange);letter-spacing:2px}
-.bottom p{font-size:12px;color:var(--muted);line-height:1.8}
-.textlink{font-size:11px;color:var(--pale);letter-spacing:1px}
-footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#667060;font-size:10px;letter-spacing:2px}
-@media(max-width:760px){.files{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}nav{gap:12px;font-size:9px}.brand small{display:none}h1{letter-spacing:-3px}.entry{flex-direction:column}}
-
-/* CHAPTER 1 COMPUTER ACCESS SCREEN */
-body.locked{overflow:hidden}
-body.locked>:not(.login-screen){visibility:hidden!important}
-body.locked .login-screen{display:grid!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
-.login-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#1b2419 0%,#090c08 58%,#030403 100%)}
-.computer{width:min(720px,100%);border:1px solid #53634a;background:#090d08;padding:clamp(20px,5vw,46px);box-shadow:0 0 0 8px #111710,0 0 0 9px #53634a,0 25px 100px #000;position:relative}
-.computer:before{content:"EDISON SCHOOL // COMPUTER TERMINAL";display:block;color:#ff7417;font-size:11px;letter-spacing:3px;border-bottom:1px solid #35412f;padding-bottom:17px;margin-bottom:32px}
-.monitor-status{display:flex;justify-content:space-between;gap:12px;color:#8da77e;font-size:10px;letter-spacing:2px;margin-bottom:38px}
-.login-title{font-size:clamp(28px,6vw,48px);letter-spacing:-2px;margin:0 0 10px;color:#e8e9df}
-.login-copy{color:#9ba795;font-size:13px;line-height:1.8;margin:0 0 28px}
-.login-label{display:block;color:#ffad72;font-size:10px;letter-spacing:3px;margin-bottom:10px}
-.login-entry{display:flex;gap:10px}
-.login-entry input{min-width:0;flex:1;background:#050805;border:1px solid #53634a;color:#c5e0bb;padding:15px;outline:none;letter-spacing:3px}
-.login-entry input:focus{border-color:#a4c99b}
-.login-entry button{border:1px solid #a35420;background:#281407;color:#ffc18d;padding:0 18px;font-size:10px;letter-spacing:2px;cursor:pointer}
-.login-error{min-height:24px;color:#ff805c;font-size:11px;margin-top:13px;letter-spacing:1px}
-.login-foot{border-top:1px dashed #35412f;padding-top:16px;margin-top:25px;color:#667060;font-size:9px;letter-spacing:2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.login-screen[hidden]{display:none!important}
-@media(max-width:520px){.login-entry{flex-direction:column}.login-entry button{padding:14px}.monitor-status{font-size:8px}}
-
-/* RETRO EDISON SCHOOL CRT COMPUTER */
-.login-screen{background:radial-gradient(ellipse at center,#565b4a 0%,#252a20 55%,#11140f 100%)}
-.computer{width:min(760px,100%);padding:clamp(25px,5vw,54px);border:0;border-radius:22px 22px 34px 34px;background:linear-gradient(145deg,#e1d8bd,#b9ae91 58%,#8e856e);box-shadow:inset 4px 4px 8px #fff8df,inset -7px -8px 13px #625d4c,0 0 0 2px #746e5b,0 24px 70px #000b; color:#d5dfc9}
-.computer:before{content:"EDISON SCHOOL  •  MODEL ES-1996";color:#5d5a48;border:0;border-bottom:1px solid #827a63;padding:0 4px 13px;margin:0 0 22px;font-size:10px;letter-spacing:3px}
-.computer:after{content:"● POWER";position:absolute;bottom:15px;right:30px;color:#3e6d35;font-size:9px;letter-spacing:2px;text-shadow:0 0 7px #7fbd61}
-.monitor-status{background:#090e09;border:12px solid #3b4034;border-bottom-width:17px;border-radius:18px 18px 28px 28px;padding:12px 15px 0;margin:0 0 0;color:#8fb37f;font-size:9px;box-shadow:inset 0 0 22px #000}
-.login-title{font-family:Consolas,"Courier New",monospace;color:#a6d38e;text-shadow:0 0 9px #79bd63;letter-spacing:1px;font-size:clamp(25px,5vw,40px);margin-top:24px}
-.login-copy{color:#9cb394;font-size:12px}
-.login-label{color:#a6d38e}
-.login-entry input{background:#030803;border:1px solid #48633f;color:#b5e39e;box-shadow:inset 0 0 14px #000; border-radius:2px}
-.login-entry button{background:linear-gradient(#e0d6b9,#aaa080);border:1px solid #6f684f;color:#302f24;font-weight:bold}
-.login-error{color:#ff896e}
-.login-foot{border-color:#65735b;color:#6b7561}
-@media(max-width:520px){.computer{border-radius:14px;padding:20px}.monitor-status{border-width:8px 8px 12px}}
-
+:root{--green:#a8d994;--green2:#6f9d5d;--dark:#071007;--orange:#f28a35;--cream:#c9c1a8;--ink:#25271f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#515444,#25291f 55%,#11140f);font-family:Consolas,"Courier New",monospace;color:var(--green);display:grid;place-items:center;padding:24px}
+button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;padding:clamp(14px,2.4vw,28px);border-radius:34px;background:linear-gradient(145deg,#e1d9c2,#bdb49a 55%,#928a72);box-shadow:inset 4px 5px 8px #fff8df,inset -7px -8px 14px #68624f,0 30px 80px #000b;border:1px solid #6f6a58}
+.brandbar{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 10px 12px;color:#565542;font-size:10px;letter-spacing:3px}
+.power-led{color:#4b853c;text-shadow:0 0 7px #74b45f}
+.screen-frame{padding:clamp(9px,1.8vw,18px);border-radius:22px;background:linear-gradient(145deg,#343a30,#171c16);box-shadow:inset 3px 4px 9px #000,0 2px 3px #f4edda}
+.screen{height:min(68vh,680px);min-height:470px;position:relative;overflow:hidden;border-radius:48px 48px 35px 35px;background:#061006;box-shadow:inset 0 0 50px #000,inset 0 0 10px #9dc78b;border:2px solid #1a2518;color:var(--green)}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#c3ffc00b 4px);box-shadow:inset 0 0 90px #0008}
+.screen-content{height:100%;position:relative;z-index:2}
+.boot,.login{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse,#10200f,#030803 75%)}
+.boot-mark{font-size:clamp(32px,6vw,65px);font-weight:bold;letter-spacing:5px;color:#c1e9ae;text-shadow:0 0 15px #8acb70}
+.boot-sub{font-size:11px;letter-spacing:3px;margin:12px;color:#78966c}
+.boot-lines{font-size:12px;line-height:2;color:#86aa76;margin:24px 0}
+.action{background:#152516;border:1px solid #7ba66b;color:#c4e7b4;padding:13px 22px;cursor:pointer;letter-spacing:2px;font-size:11px}
+.action:hover{background:#29442a}
+.login{align-items:stretch;text-align:left;max-width:560px;margin:auto}
+.login h1{font-size:clamp(26px,5vw,44px);margin:0 0 10px;color:#c3e9b3;letter-spacing:2px;text-shadow:0 0 12px #80b86d}
+.login p{font-size:12px;line-height:1.8;color:#8eae81}
+.login label{font-size:10px;letter-spacing:3px;margin:20px 0 9px;color:#c1e9ae}
+.login input{width:100%;padding:14px;background:#020702;border:1px solid #527349;color:#c3e9b3;outline:none;letter-spacing:4px}
+.login .action{margin-top:12px}
+.error{min-height:22px;color:#ff9a76;font-size:11px;margin-top:12px}
+.desktop{height:100%;display:flex;flex-direction:column;background:#102010;background-image:linear-gradient(135deg,#19301a 0%,#0b180c 60%,#172b18 100%)}
+.desktop-head{display:flex;justify-content:space-between;padding:12px 16px;font-size:10px;letter-spacing:2px;border-bottom:1px solid #52704a;color:#c0e5ae}
+.desktop-area{flex:1;position:relative;padding:18px;display:flex;align-content:flex-start;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.desktop-icon{width:86px;min-height:82px;border:1px solid transparent;background:transparent;color:#c0e5ae;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:10px;text-shadow:1px 1px #000}
+.desktop-icon:hover,.desktop-icon:focus{background:#8eb77b22;border:1px solid #9bc58b}
+.glyph{font-size:30px;line-height:1;color:#e3d6a9;text-shadow:0 0 8px #a5c68d}
+.window{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(590px,calc(100% - 28px));max-height:80%;background:#c9c1a8;color:#24271f;border:2px solid #f0e8d0;box-shadow:8px 10px 0 #0008;display:flex;flex-direction:column;z-index:5}
+.window[hidden]{display:none}
+.window-title{background:#263c25;color:#d4edc4;padding:8px 10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px}
+.window-title button{background:#c9c1a8;border:1px solid #555744;color:#25271f;width:22px;cursor:pointer}
+.window-body{padding:16px;overflow:auto;font-size:12px;line-height:1.8}
+.window-body p{margin:5px 0 12px}
+.window-body input{width:100%;padding:10px;background:#eef0df;border:1px solid #646b55;color:#20251d}
+.window-body button{background:#304b2e;color:#e1f1d7;border:1px solid #1e351e;padding:9px 13px;cursor:pointer;margin-top:8px}
+.terminal-output{background:#071007;color:#a8d994;padding:12px;min-height:110px;white-space:pre-wrap;margin-top:12px}
+.taskbar{height:42px;background:#c9c1a8;color:#25271f;display:flex;align-items:center;justify-content:space-between;padding:5px 10px;gap:8px}
+.start-button{background:#e3dcc5;border:1px solid #77715e;color:#28291f;padding:7px 12px;font-weight:bold;cursor:pointer}
+.task-label{font-size:10px;color:#37392d}
+.monitor-controls{height:38px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 0;color:#575642;font-size:9px;letter-spacing:2px}
+.monitor-controls .knob{border:2px solid #77715e;border-radius:50%;width:17px;height:17px;display:inline-block;vertical-align:middle;margin-left:8px}
+.stand{width:34%;height:34px;margin:0 auto;background:linear-gradient(90deg,#928a72,#d1c8ad,#91896f);box-shadow:inset 2px 0 #eee5ce,inset -2px 0 #716b57}
+.base{width:48%;height:16px;margin:0 auto;border-radius:3px 3px 13px 13px;background:linear-gradient(#c9c1a8,#8e866f);box-shadow:0 12px 18px #0007}
+@media(max-width:600px){body{padding:8px}.computer{padding:9px;border-radius:19px}.screen-frame{padding:7px;border-radius:13px}.screen{min-height:530px;height:74vh;border-radius:22px 22px 17px 17px}.desktop-area{padding:9px;gap:5px}.desktop-icon{width:72px}.window{max-height:84%}.brandbar{font-size:8px}.monitor-controls{font-size:8px}}
 </style>
 </head>
-<body class="locked">
-<section class="login-screen" id="loginScreen" aria-label="Logowanie do komputera">
-  <div class="computer">
-    <div class="monitor-status"><span>POWER: ON</span><span>USER: UNKNOWN</span><span>SECURITY: LOCKED</span></div>
-    <p class="kicker">BOOT SEQUENCE // CHAPTER 1</p>
-    <h1 class="login-title">EDISON <span style="color:var(--orange)">TERMINAL</span></h1>
-    <p class="login-copy">Komputer szkolny został zablokowany. Wprowadź hasło dostępu, aby uruchomić archiwum Rozdziału 1.</p>
-    <label class="login-label" for="computerPassword">ENTER PASSWORD</label>
-    <div class="login-entry"><input id="computerPassword" type="password" autocomplete="off" placeholder="WPROWADŹ HASŁO" autofocus><button type="button" onclick="unlockComputer()">ZALOGUJ</button></div>
-    <div class="login-error" id="loginError" role="status"></div>
-    <div class="login-foot"><span>EDISON SCHOOL // INTERNAL SYSTEM</span><span>BUILD 01.001</span></div>
-  </div>
-</section>
-<header class="top">
-<a class="brand" href="#home">SZYmee<small>// ARCHIVE</small></a>
-<nav><a href="#archive">ARCHIWUM</a><a href="#about">SYSTEM</a><a href="#links">ZEWNĘTRZNE ŁĄCZA</a></nav>
-</header>
-<main id="home">
-<div class="systemline"><span><span class="blink">●</span> SYSTEM ONLINE</span><span>SESSION: GUEST // ACCESS: LIMITED</span><span>NODE: SZ-001</span></div>
-<section class="hero">
-<div class="kicker">SZYmee INTERACTIVE ARCHIVE</div>
-<h1>THE<br><span>ARCHIVE</span><br>IS OPEN.</h1>
-<p>To nie jest zwykła strona studia. To zbiór śladów, dokumentów i sygnałów powiązanych ze światem gier Szymee. Nie wszystkie pliki są dostępne. Niektóre odpowiedzi prowadzą do kolejnych pytań.</p>
-<div class="prompt">> WYKRYTO NOWE DANE W ARCHIWUM<span class="blink">_</span></div>
-</section>
-<section class="archive" id="archive">
-<div class="archive-head"><strong>ROOT DIRECTORY // ARCHIVE_01</strong><span class="stamp">RESTRICTED ACCESS</span></div>
-<h2>UKRYTE <span style="color:var(--orange)">DOKUMENTY</span></h2>
-<p class="archive-intro">Trzy odzyskane elementy archiwum. Dwa dokumenty zawierają niekompletne dane. Trzeci plik nie przypomina zwykłego dokumentu.</p>
-<div class="files">
-  <article class="file">
-    <div class="file-id">FILE_001 // EDISON</div>
-    <h3>Rejestr szkoły</h3>
-    <p>Niekompletny wpis dotyczący powstania Edison School. Klucz to rok założenia placówki.</p>
-    <button type="button" onclick="openFile('doc001')">OTWÓRZ PONOWNIE</button>
-  </article>
-  <article class="file">
-    <div class="file-id">FILE_002 // COMPANY</div>
-    <h3>Nowy podmiot</h3>
-    <p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p>
-    <button type="button" onclick="openFile('doc002')">OTWÓRZ DOKUMENT</button>
-  </article>
-  <article class="file file-terminal">
-    <div class="file-id">FILE_003 // UNKNOWN</div>
-    <h3>Nieznany sygnał</h3>
-    <p>Plik nie zawiera dokumentu. Zawiera aktywne połączenie.</p>
-    <div class="terminal" id="terminal">
-      <div class="terminal-title">UNKNOWN // LIVE INPUT</div>
-      <div class="entry"><input id="terminalInput" type="text" autocomplete="off" placeholder="WPROWADŹ KOD..."><button type="button" onclick="runTerminal()">WYŚLIJ</button></div>
-      <div class="output" id="terminalOutput">> POŁĄCZENIE OCZEKUJE.\n> WPISZ HELP, ABY SPRAWDZIĆ DOSTĘPNE POLECENIA.</div>
+<body>
+<div class="computer">
+ <div class="brandbar"><span>EDISON SCHOOL • PERSONAL COMPUTER</span><span class="power-led">● POWER</span></div>
+ <div class="screen-frame"><div class="screen"><div class="screen-content">
+  <section class="boot" id="boot">
+   <div class="boot-mark">EDISON<span style="color:#f28a35"> OS</span></div>
+   <div class="boot-sub">PERSONAL COMPUTER SYSTEM // VERSION 1.96</div>
+   <div class="boot-lines">EDISON SYSTEM BIOS v1.96<br>MEMORY TEST ........ OK<br>STORAGE DEVICE ..... FOUND<br>SECURITY MODULE .... ACTIVE</div>
+   <button class="action" onclick="showLogin()">URUCHOM SYSTEM</button>
+  </section>
+  <section class="login" id="login" hidden>
+   <div style="font-size:10px;letter-spacing:3px;color:#f28a35">EDISON OS // USER AUTHENTICATION</div>
+   <h1>WITAJ PONOWNIE</h1>
+   <p>Ten komputer jest zabezpieczony. Wprowadź hasło dostępu do systemu Rozdziału 1.</p>
+   <label for="password">HASŁO SYSTEMOWE</label>
+   <input id="password" type="password" placeholder="••••••" autocomplete="off">
+   <button class="action" onclick="login()">ZALOGUJ</button>
+   <div class="error" id="error"></div>
+  </section>
+  <section class="desktop" id="desktop" hidden>
+   <div class="desktop-head"><span>EDISON OS 1.96</span><span>UŻYTKOWNIK: GUEST</span></div>
+   <div class="desktop-area">
+    <button class="desktop-icon" onclick="openWindow('terminalWindow')"><span class="glyph">▣</span>TERMINAL</button>
+    <button class="desktop-icon" onclick="openWindow('systemWindow')"><span class="glyph">⚙</span>USTAWIENIA</button>
+    <button class="desktop-icon" onclick="openWindow('signalWindow')"><span class="glyph">◉</span>SYGNAŁ</button>
+    <button class="desktop-icon" onclick="openWindow('helpWindow')"><span class="glyph">?</span>POMOC</button>
+    <div class="window" id="terminalWindow" hidden>
+     <div class="window-title"><span>TERMINAL.EXE</span><button onclick="closeWindow('terminalWindow')">×</button></div>
+     <div class="window-body"><div>EDISON OS COMMAND LINE<br>Wpisz HELP, aby wyświetlić polecenia.</div><div class="terminal-output" id="terminalOutput">> SYSTEM GOTOWY.<br>> OCZEKIWANIE NA POLECENIE...</div><input id="command" placeholder="Wpisz polecenie..." autocomplete="off"><button onclick="runCommand()">WYKONAJ</button></div>
     </div>
-  </article>
+    <div class="window" id="systemWindow" hidden>
+     <div class="window-title"><span>USTAWIENIA SYSTEMU</span><button onclick="closeWindow('systemWindow')">×</button></div>
+     <div class="window-body"><b>EDISON OS 1.96</b><p>Status: SYSTEM DZIAŁA</p><p>Tryb użytkownika: GOŚĆ</p><p>Poziom dostępu: OGRANICZONY</p><p>Połączenie z siecią: NIEZNANE</p><button onclick="closeWindow('systemWindow')">ZAMKNIJ</button></div>
+    </div>
+    <div class="window" id="signalWindow" hidden>
+     <div class="window-title"><span>MONITOR SYGNAŁU</span><button onclick="closeWindow('signalWindow')">×</button></div>
+     <div class="window-body"><b>WYKRYTO NIEZNANY SYGNAŁ</b><p>Źródło: UNKNOWN</p><p>Status: NASŁUCHIWANIE</p><p>Częstotliwość: ZASTRZEŻONA</p><div class="terminal-output">SIGNAL DETECTED _ _ _<br>NO RESPONSE</div><button onclick="closeWindow('signalWindow')">ZAMKNIJ</button></div>
+    </div>
+    <div class="window" id="helpWindow" hidden>
+     <div class="window-title"><span>POMOC SYSTEMOWA</span><button onclick="closeWindow('helpWindow')">×</button></div>
+     <div class="window-body"><b>EDISON OS // POMOC</b><p>Wybierz ikonę na pulpicie, aby uruchomić program.</p><p>Terminal przyjmuje komendy systemowe. Nie wszystkie polecenia są dostępne.</p><button onclick="closeWindow('helpWindow')">ZAMKNIJ</button></div>
+    </div>
+   </div>
+   <div class="taskbar"><button class="start-button" onclick="openWindow('systemWindow')">EDISON</button><span class="task-label">SYSTEM GOTOWY</span><span class="task-label" id="clock">CH1 // 1996</span></div>
+  </section>
+ </div></div>
+ <div class="monitor-controls"><span>EDISON COMPUTER SYSTEM</span><span>CONTRAST <i class="knob"></i> POWER <i class="knob"></i></span></div>
 </div>
-<div class="document-view" id="doc001" hidden>
-  <div class="terminal-title">FILE_001 // EDISON // RECOVERED DOCUMENT</div>
-  <h3>Rejestr szkoły</h3>
-  <p>Niekompletny wpis dotyczący powstania Edison School.</p>
-  <p class="progress">WYMAGANY KLUCZ: ROK ZAŁOŻENIA PLACÓWKI</p>
-  <button type="button" onclick="closeFiles()">ZAMKNIJ DOKUMENT</button>
+<div class="stand"></div><div class="base"></div>
 </div>
-<div class="document-view" id="doc002" hidden>
-  <div class="terminal-title">FILE_002 // COMPANY // RECOVERED DOCUMENT</div>
-  <h3>Nowy podmiot</h3>
-  <p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p>
-  <p class="progress">WYMAGANY KLUCZ: ROK ZAŁOŻENIA FIRMY</p>
-  <button type="button" onclick="closeFiles()">ZAMKNIJ DOKUMENT</button>
-</div>
-</section>
-<section class="bottom" id="about">
-<article><div class="section-label">SYSTEM NOTE // 001</div><h3>O ARCHIWUM</h3><p>Archiwum będzie rozwijane wraz z kolejnymi projektami Szymee. Nowe wpisy, pliki i zagadki mogą pojawiać się bez wcześniejszego ogłoszenia.</p></article>
-<article id="links"><div class="section-label">EXTERNAL CONNECTIONS</div><h3>POZA ARCHIWUM</h3><p>Oficjalne miejsca związane z projektami Szymee. Te łącza prowadzą poza fikcyjną część ARG.</p><p><a class="textlink" href="https://gamejolt.com/games/Robotsschool/1002439" target="_blank" rel="noopener">ROBOT'S SCHOOL // GAMEJOLT ↗</a></p><p><a class="textlink" href="https://www.youtube.com/@Szymee" target="_blank" rel="noopener">SZYmee // YOUTUBE ↗</a></p></article>
-</section>
-</main>
-<footer><span>© SZYmee // INTERACTIVE ARCHIVE</span><span>CONNECTION LOGGED // SZ-001</span></footer>
-
-
 <script>
-function unlockComputer(){
- const field=document.getElementById('computerPassword');
- const error=document.getElementById('loginError');
- if(field.value.trim().toUpperCase()==='CH1'){
-  document.getElementById('loginScreen').hidden=true;
-  document.body.classList.remove('locked');
-  document.getElementById('terminalOutput').textContent='> SYSTEM URUCHOMIONY.\\n> WITAJ W ARCHIWUM ROZDZIAŁU 1.';
- }else{
-  error.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';
-  field.value='';field.focus();
- }
-}
-document.addEventListener('DOMContentLoaded',()=>{
- const field=document.getElementById('computerPassword');
- if(field)field.addEventListener('keydown',e=>{if(e.key==='Enter')unlockComputer();});
-});
-
-function openFile(id){
-  closeFiles();
-  const panel=document.getElementById(id);
-  if(panel){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
-}
-function closeFiles(){
-  document.getElementById('doc001').hidden=true;
-  document.getElementById('doc002').hidden=true;
-}
-function runTerminal(){
-  const input=document.getElementById('terminalInput');
-  const output=document.getElementById('terminalOutput');
-  const code=input.value.trim().toUpperCase();
-  const replies={
-    'HELP':'> DOSTĘPNE POLECENIA: HELP / STATUS / 1960 / 1981 / 001',
-    'STATUS':'> FILE_003: ACTIVE\n> ŹRÓDŁO SYGNAŁU: UNKNOWN\n> POŁĄCZENIE NIEZIDENTYFIKOWANE.',
-    '1960':'> KLUCZ ROZPOZNANY.\n> FILE_001 // EDISON: POWIĄZANIE POTWIERDZONE.',
-    '1981':'> KLUCZ ROZPOZNANY.\n> FILE_002 // COMPANY: POWIĄZANIE POTWIERDZONE.',
-    '001':'> IDENTYFIKATOR ROZPOZNANY.\n> OSTRZEŻENIE: DANE NIEKOMPLETNE.'
-  };
-  output.textContent=replies[code]||'> BŁĄD: NIEZNANY KOD.\n> BRAK DOSTĘPU.';
-  input.value='';
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const input=document.getElementById('terminalInput');
-  if(input) input.addEventListener('keydown',e=>{if(e.key==='Enter')runTerminal();});
-});
+function showLogin(){document.getElementById('boot').hidden=true;document.getElementById('login').hidden=false;document.getElementById('password').focus()}
+function login(){const p=document.getElementById('password');const e=document.getElementById('error');if(p.value.trim().toUpperCase()==='CH1'){document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;}else{e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus()}}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function openWindow(id){document.getElementById(id).hidden=false}
+function closeWindow(id){document.getElementById(id).hidden=true}
+const commands={
+ HELP:'DOSTĘPNE KOMENDY: HELP / STATUS / 1960 / 1981 / 001 / CLEAR',
+ STATUS:'SYSTEM: ONLINE\nUSER: GUEST\nACCESS: LIMITED\nUNKNOWN SIGNAL: DETECTED',
+ '1960':'ROK ROZPOZNANY.\nEDISON SCHOOL // REJESTR ZAŁOŻENIA.',
+ '1981':'ROK ROZPOZNANY.\nROBOT’S COMPANY // WPIS ODNALEZIONY.',
+ '001':'IDENTYFIKATOR 001\nSTATUS: NIE MOŻNA ODCZYTAĆ DANYCH.',
+ CLEAR:''
+};
+function runCommand(){const i=document.getElementById('command');const o=document.getElementById('terminalOutput');const c=i.value.trim().toUpperCase();o.textContent='> '+c+'\n'+(Object.prototype.hasOwnProperty.call(commands,c)?commands[c]:'BŁĄD: NIEZNANE POLECENIE.');i.value=''}
+document.getElementById('command').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand()});
 </script>
-
 </body>
 </html>
