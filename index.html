@@ -1,86 +1,119 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Szymee | Twórca gier i YouTube</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080907">
+<title>SZYmee // ARCHIVE TERMINAL</title>
 <style>
-:root{--orange:#ff6a00;--bg:#090909;--panel:#151515;--muted:#aaa}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f4f4f4;font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:5;background:#090909ef;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center;padding:17px 7%;gap:20px}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand span,.orange{color:var(--orange)}nav{display:flex;gap:22px;font-size:13px;color:#ddd;flex-wrap:wrap}nav a:hover{color:var(--orange)}.arg-nav{color:#ff9b55!important;text-shadow:0 0 10px #ff6a0066}.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:70px 20px;background:radial-gradient(ellipse at center,#301304 0%,#130b07 34%,#090909 72%);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 4px 5px);pointer-events:none}.eyebrow{color:var(--orange);font-size:12px;font-weight:bold;letter-spacing:5px}.hero h1{font-size:clamp(48px,10vw,110px);line-height:.95;margin:22px 0;text-transform:uppercase;letter-spacing:-4px;text-shadow:4px 4px #4a1c00}.hero h1 span{color:var(--orange)}.hero p{color:#bbb;max-width:650px;line-height:1.8;margin:0 auto 30px}.btn{display:inline-block;padding:14px 24px;background:var(--orange);color:#111;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin:5px}.btn:hover{background:#ff8a33}.btn.secondary{background:transparent;border:1px solid #555;color:#eee}.section{padding:75px 7%;max-width:1200px;margin:auto}.section h2{font-size:clamp(28px,5vw,44px);margin:0 0 14px;text-transform:uppercase}.lead{color:var(--muted);line-height:1.8;max-width:800px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.card{background:var(--panel);border:1px solid #292929;padding:27px;min-height:190px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--orange)}.card h3{margin:0 0 12px;font-size:22px}.card p{color:#aaa;line-height:1.7;font-size:14px}.tag{display:inline-block;color:var(--orange);border:1px solid #743400;padding:6px 9px;font-size:10px;letter-spacing:2px;font-weight:bold}.gamebox{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}.poster{min-height:300px;border:1px solid #3a2416;background:linear-gradient(145deg,#291306,#101010 60%);display:grid;place-items:center;text-align:center;padding:25px}.poster strong{font-size:clamp(30px,5vw,55px);line-height:1;color:var(--orange);text-shadow:3px 3px #000}.poster small{display:block;color:#bbb;letter-spacing:4px;margin-top:15px}.info{background:var(--panel);border-left:3px solid var(--orange);padding:28px}.info p{color:#bbb;line-height:1.7}.youtube{background:linear-gradient(120deg,#1c0c04,#151515);border:1px solid #39200f;padding:35px;margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}.youtube h3{font-size:27px;margin:0 0 8px}.youtube p{color:#aaa;line-height:1.7;max-width:650px}.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.chapter{background:linear-gradient(145deg,#191919,#101010);border:1px solid #303030;padding:24px;position:relative;overflow:hidden}.chapter:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)}.chapter-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.chapter h3{font-size:23px;margin:0 0 10px}.chapter p{color:#aaa;line-height:1.7;font-size:14px}.chapter-no{font-size:11px;letter-spacing:3px;color:var(--orange);font-weight:900}.status{font-size:10px;letter-spacing:1px;color:#ddd;border:1px solid #444;padding:6px 8px}.rs-banner{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border:1px solid #4b2a14;margin-top:28px}.rs-hero{margin-top:18px;border:1px solid #4b2a14;background:radial-gradient(ellipse at 75% 40%,#4a1d08 0%,#1a0d07 38%,#111 75%);padding:clamp(28px,6vw,58px);position:relative;overflow:hidden}.rs-hero h3{font-size:clamp(32px,6vw,64px);line-height:.95;margin:14px 0;text-transform:uppercase}.rs-hero p{max-width:680px;color:#c2b9b2;line-height:1.8}.rs-meta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.rs-meta span{font-size:10px;letter-spacing:1px;border:1px solid #75401e;padding:7px 10px;color:#ffad70}.rs-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.rs-panel{background:#151515;border:1px solid #292929;padding:24px}.rs-panel h3{margin:0 0 12px}.rs-panel p,.rs-panel li{color:#aaa;line-height:1.75;font-size:14px}.rs-panel ul{padding-left:18px}.rs-note{border-left:3px solid var(--orange);padding:13px 16px;background:#1a120d;color:#c7bdb5;line-height:1.7;margin-top:20px}.footer{border-top:1px solid #292929;padding:28px 7%;color:#777;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer b{color:var(--orange)}.arg-wrap{background:radial-gradient(ellipse at 50% 0%,#241006,#0b0b0b 65%);border:1px solid #4a2a16;padding:clamp(22px,5vw,42px);margin-top:28px}.arg-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.arg-signal{font:12px monospace;letter-spacing:3px;color:#ff8b38}.arg-title{font-size:clamp(34px,6vw,62px);margin:18px 0 10px;text-transform:uppercase}.arg-copy{color:#b9aaa0;line-height:1.8;max-width:760px}.arg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}.arg-file{background:#101010;border:1px solid #39302a;padding:20px;min-height:180px}.arg-file small{color:#ff8b38;letter-spacing:2px;font:10px monospace}.arg-file h3{margin:12px 0;font-size:19px}.arg-file p{color:#9e9690;font-size:13px;line-height:1.6}.arg-file button{background:transparent;color:#ff8b38;border:1px solid #75401e;padding:9px 12px;font-weight:bold;cursor:pointer}.arg-file button:hover{background:#2b160a}.arg-console{background:#050706;border:1px solid #31513a;padding:22px;margin-top:22px;font-family:monospace}.arg-console label{display:block;color:#86c991;font-size:12px;letter-spacing:2px;margin-bottom:12px}.arg-console-row{display:flex;gap:10px;flex-wrap:wrap}.arg-console input{background:#0b100c;color:#b8efc1;border:1px solid #42634a;padding:13px;min-width:0;flex:1;font:16px monospace}.arg-console button{background:#18351f;color:#c4f4cc;border:1px solid #42634a;padding:12px 18px;font-weight:bold;cursor:pointer}.arg-output{color:#9bcba3;line-height:1.8;min-height:48px;margin-top:15px;white-space:pre-wrap}.arg-progress{font:11px monospace;color:#777;margin-top:15px}.arg-warning{font-size:11px;color:#756e68;margin-top:18px}.arg-glitch{animation:argflicker 5s infinite}@keyframes argflicker{0%,94%,100%{opacity:1}95%{opacity:.55}97%{opacity:.85}}@media(max-width:720px){.arg-grid{grid-template-columns:1fr}}@media(max-width:720px){.chapter-grid,.rs-columns{grid-template-columns:1fr}nav{gap:12px;font-size:11px}.cards,.gamebox{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}.section{padding:55px 6%}}
+:root{--bg:#080907;--panel:#10130f;--line:#35412f;--orange:#ff7417;--pale:#ffc18d;--green:#a4c99b;--muted:#879080;--white:#e8e9df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Consolas,"Courier New",monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,#fff0 0px,#fff0 3px,#ffffff08 4px);opacity:.28}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#090b08;position:sticky;top:0;z-index:10}
+.brand{font-weight:bold;letter-spacing:5px;color:var(--orange);font-size:20px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:2px;margin-left:10px}
+nav{display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:2px;color:var(--muted)}
+nav a:hover,.textlink:hover{color:var(--orange)}
+main{max-width:1180px;margin:auto;padding:35px 5vw 90px}
+.systemline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--green);font-size:11px;letter-spacing:2px;border-bottom:1px dashed var(--line);padding:0 0 16px}
+.blink{color:var(--orange);animation:blink 1.4s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.hero{padding:clamp(55px,10vw,125px) 0 70px;max-width:900px}
+.kicker{font-size:12px;color:var(--orange);letter-spacing:5px}
+h1{font-size:clamp(48px,10vw,112px);line-height:.88;letter-spacing:-7px;margin:22px 0;color:var(--white);font-weight:900}
+h1 span{color:var(--orange)}
+.hero p{max-width:650px;color:#a8ad9f;line-height:1.9;font-size:14px}
+.hero .prompt{color:var(--green);font-size:12px;letter-spacing:1px;margin-top:30px}
+.section-label{color:var(--orange);font-size:11px;letter-spacing:4px;margin-bottom:14px}
+.archive{border:1px solid var(--line);background:linear-gradient(135deg,#11150f,#0a0c09 70%);padding:clamp(20px,4vw,42px);position:relative}
+.archive:before{content:"";position:absolute;top:-1px;left:25px;width:110px;height:2px;background:var(--orange)}
+.archive-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.archive-head strong{font-size:13px;letter-spacing:3px;color:var(--pale)}
+.stamp{border:1px solid #74401e;color:var(--orange);padding:7px 10px;font-size:10px;letter-spacing:2px}
+.archive h2{font-size:clamp(27px,5vw,48px);margin:28px 0 10px;letter-spacing:-2px}
+.archive-intro{max-width:740px;color:#a7ad9f;line-height:1.8;font-size:13px}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
+.file{border:1px solid #303a2b;background:#0b0e0a;padding:20px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}
+.file-id{font-size:10px;color:var(--orange);letter-spacing:2px}
+.file h3{font-size:17px;margin:15px 0 8px}
+.file p{font-size:12px;line-height:1.7;color:var(--muted);flex:1}
+.file button,.terminal button{border:1px solid #8a481d;background:#201207;color:var(--pale);padding:10px 13px;font-size:10px;letter-spacing:2px;cursor:pointer}
+.file button:hover,.terminal button:hover{background:#46230c;color:#fff}
+.terminal{border:1px solid #465b40;background:#050805;padding:22px;margin-top:25px;box-shadow:inset 0 0 35px #29422518}
+.terminal-title{font-size:11px;color:var(--green);letter-spacing:3px;margin-bottom:15px}
+.entry{display:flex;gap:10px}
+.entry input{min-width:0;flex:1;background:#0b100a;border:1px solid #42533b;color:#c5e0bb;padding:14px;outline:none}
+.entry input:focus{border-color:var(--green)}
+.output{min-height:90px;white-space:pre-wrap;line-height:1.8;color:var(--green);font-size:13px;margin-top:18px}
+.progress{border-top:1px dashed #34432f;padding-top:12px;color:#778a70;font-size:10px;letter-spacing:2px}
+.note{font-size:10px;color:#6d7568;line-height:1.7;margin-top:18px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:55px}
+.bottom article{border-top:1px solid var(--line);padding:20px 0}
+.bottom h3{font-size:13px;color:var(--orange);letter-spacing:2px}
+.bottom p{font-size:12px;color:var(--muted);line-height:1.8}
+.textlink{font-size:11px;color:var(--pale);letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#667060;font-size:10px;letter-spacing:2px}
+@media(max-width:760px){.files{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}nav{gap:12px;font-size:9px}.brand small{display:none}h1{letter-spacing:-3px}.entry{flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="#home">SZY<span>MEE</span></a><nav><a href="#about">O MNIE</a><a href="#projects">PROJEKTY</a><a href="#robot-school">ROBOT’S SCHOOL</a><a href="#youtube">YOUTUBE</a><a class="arg-nav" href="#arg">ARCHIWUM</a><a href="#links">LINKI</a></nav></header>
-<main>
-<section class="hero" id="home"><div><div class="eyebrow">WITAJ NA OFICJALNEJ STRONIE</div><h1>SZY<span>MEE</span></h1><p>Gry, filmy i kreatywne projekty. To miejsce, w którym znajdziesz wszystko związane z Szymee.</p><a class="btn" href="#projects">Poznaj projekty</a><a class="btn secondary" href="#youtube">Kanał YouTube</a></div></section>
-<section class="section" id="about"><div class="eyebrow">KIM JEST SZYmee?</div><h2>Tworzę <span class="orange">własne projekty</span></h2><p class="lead">Szymee to moja internetowa nazwa. Interesuję się tworzeniem gier, pracą w Unity, budowaniem światów i nagrywaniem materiałów na YouTube. Strona będzie rozwijana razem z moimi projektami.</p></section>
-<section class="section" id="projects"><div class="eyebrow">MOJE PROJEKTY</div><h2>Co <span class="orange">tworzę</span></h2><div class="cards"><article class="card"><span class="tag">INDIE HORROR</span><h3>Robot's School</h3><p>Horror o opuszczonej szkole i robotach. Rozdział 1 jest obecnie w produkcji.</p><a class="orange" href="https://gamejolt.com/games/Robotsschool/1002439" target="_blank" rel="noopener">Strona gry na GameJolt ↗</a></article><article class="card"><span class="tag">YOUTUBE</span><h3>Szymee</h3><p>Filmy, gaming i materiały związane z moimi zainteresowaniami oraz projektami.</p><a class="orange" href="#youtube">Zobacz sekcję kanału ↓</a></article><article class="card"><span class="tag">W TRAKCIE</span><h3>Nowe pomysły</h3><p>Ta strona może z czasem zyskać nowe projekty, aktualności i materiały.</p></article></div></section>
-<section class="section" id="robot-school">
-<div class="eyebrow">PROJEKT STUDIA SZYmee</div>
-<h2>Robot’s <span class="orange">School</span></h2>
-<p class="lead">Oficjalne centrum informacji o serii. Poznaj rozdziały, świat Edison School i materiały z produkcji. Część tajemnic pozostaje ukryta — nie każda odpowiedź powinna czekać na stronie głównej.</p>
-<img class="rs-banner" src="Mroczna%20szko%C5%82a%20robota%20005%20(1).png" alt="Robot 005 w mrocznej Edison School">
-<div class="rs-hero">
-  <span class="tag">INDIE HORROR • SURVIVAL • MYSTERY</span>
-  <h3>THE SCHOOL<br><span class="orange">WAS NEVER</span><br>WHAT IT SEEMED.</h3>
-  <p>Witaj w Edison School. Miejscu, które skrywa znacznie więcej, niż widać na pierwszy rzut oka. Odkrywaj historię serii Robot’s School tworzonej przez Szymee.</p>
-  <div class="rs-meta"><span>EDISON SCHOOL</span><span>CHAPTER 1</span><span>IN DEVELOPMENT</span></div>
-  <a class="btn" href="https://gamejolt.com/games/Robotsschool/1002439" target="_blank" rel="noopener">Strona gry na GameJolt ↗</a>
-</div>
-<div class="eyebrow" style="margin-top:55px">SERIA</div>
-<h2>Wszystkie <span class="orange">rozdziały</span></h2>
-<p class="lead">Każdy rozdział rozwija inny fragment świata Robot’s School. Daty premier nie są deklaracją dostępności gry i mogą ulec zmianie.</p>
-<div class="chapter-grid">
-  <article class="chapter"><div class="chapter-top"><span class="chapter-no">CHAPTER 01</span><span class="status">IN DEVELOPMENT</span></div><h3>Start of School</h3><p>Pierwsza wyprawa do opuszczonej Edison School. Poznaj początek tajemnicy i odkrywaj kolejne pomieszczenia dawnej szkoły.</p><p><b class="orange">Planowana data:</b> 31.10.2028</p></article>
-</div>
-<div class="rs-columns">
-  <article class="rs-panel"><h3>Świat gry</h3><p>Historia serii łączy Edison School, Robot’s Company i miejsca, które skrywają ślady dawnych wydarzeń. Informacje będą dodawane stopniowo, bez zdradzania najważniejszych zwrotów akcji.</p></article>
-  <article class="rs-panel"><h3>Materiały i aktualności</h3><p>Na stronie będą pojawiać się oficjalne zwiastuny, zrzuty ekranu, informacje o postępach prac oraz komunikaty dewelopera.</p><a class="orange" href="#youtube">Zobacz kanał Szymee ↓</a></article>
-</div>
-<div class="rs-note"><b class="orange">Informacja od dewelopera:</b> Robot’s School jest projektem rozwijanym niezależnie. Podane plany mogą się zmienić, a nowe informacje będą publikowane wraz z postępami produkcji.</div>
+<header class="top">
+<a class="brand" href="#home">SZYmee<small>// ARCHIVE</small></a>
+<nav><a href="#archive">ARCHIWUM</a><a href="#about">SYSTEM</a><a href="#links">ZEWNĘTRZNE ŁĄCZA</a></nav>
+</header>
+<main id="home">
+<div class="systemline"><span><span class="blink">●</span> SYSTEM ONLINE</span><span>SESSION: GUEST // ACCESS: LIMITED</span><span>NODE: SZ-001</span></div>
+<section class="hero">
+<div class="kicker">SZYmee INTERACTIVE ARCHIVE</div>
+<h1>THE<br><span>ARCHIVE</span><br>IS OPEN.</h1>
+<p>To nie jest zwykła strona studia. To zbiór śladów, dokumentów i sygnałów powiązanych ze światem gier Szymee. Nie wszystkie pliki są dostępne. Niektóre odpowiedzi prowadzą do kolejnych pytań.</p>
+<div class="prompt">> WYKRYTO NOWE DANE W ARCHIWUM<span class="blink">_</span></div>
 </section>
-<section class="section" id="youtube"><div class="eyebrow">FILMY I MATERIAŁY</div><h2>Mój <span class="orange">YouTube</span></h2><div class="youtube"><div><h3>Kanał <span class="orange">Szymee</span></h3><p>Wpadnij na kanał, aby obejrzeć moje filmy. Tutaj można później dodać najnowszy film, playlistę lub specjalny materiał.</p></div><a class="btn" href="https://www.youtube.com/@Szymee" target="_blank" rel="noopener">Otwórz YouTube ↗</a></div></section>
-
-<section class="section" id="arg">
-  <div class="eyebrow">SZYmee // UKRYTY PROJEKT</div>
-  <h2>ARCHI<span class="orange">WUM</span></h2>
-  <p class="lead">Nie wszystkie materiały trafiają do oficjalnych aktualności. Niektóre pliki trzeba najpierw odnaleźć. To interaktywna część uniwersum Szymee — wskazówki będą pojawiać się etapami.</p>
-  <div class="arg-wrap">
-    <div class="arg-head"><span class="arg-signal arg-glitch">● SYGNAŁ ODEBRANY // KANAŁ 03</span><span class="tag">DOSTĘP OGRANICZONY</span></div>
-    <h3 class="arg-title">Ktoś zostawił <span class="orange">otwarte pliki.</span></h3>
-    <p class="arg-copy">Terminal archiwum działa niestabilnie. Pierwszy zapis jest zaszyfrowany prostym kluczem. Wskazówka: <b>rok, w którym otwarto Edison School.</b> Wpisz go, aby odblokować pierwszy dokument.</p>
-    <div class="arg-grid">
-      <article class="arg-file"><small>FILE 001 // EDISON</small><h3>Rejestr szkoły</h3><p>Uszkodzony wpis z początku archiwum. Klucz: rok założenia Edison School.</p><button type="button" data-arg-open="file1">OTWÓRZ PLIK</button></article>
-      <article class="arg-file"><small>FILE 002 // COMPANY</small><h3>Nowy podmiot</h3><p>Dokument oznaczony jako poufny. Wymaga odnalezienia kolejnego roku.</p><button type="button" data-arg-open="file2">OTWÓRZ PLIK</button></article>
-      <article class="arg-file"><small>FILE 003 // UNKNOWN</small><h3>Nieznany sygnał</h3><p>Plik nie ma przypisanego działu. W archiwum brakuje części danych.</p><button type="button" data-arg-open="file3">OTWÓRZ PLIK</button></article>
-    </div>
-    <div class="arg-console">
-      <label for="arg-code">ARCHIVE TERMINAL // WPROWADŹ KLUCZ</label>
-      <div class="arg-console-row"><input id="arg-code" type="text" maxlength="24" autocomplete="off" placeholder="WPROWADŹ KOD..."><button type="button" id="arg-submit">ODCZYTAJ</button></div>
-      <div class="arg-output" id="arg-output" aria-live="polite">SYSTEM: Oczekiwanie na dane wejściowe...</div>
-      <div class="arg-progress" id="arg-progress">ODKRYTE PLIKI: 0 / 3</div>
-    </div>
-    <p class="arg-warning">To fikcyjna gra ARG. Wszystkie zagadki rozwiązujesz na tej stronie; nie szukaj prywatnych danych ani nie kontaktuj się z prawdziwymi osobami w ramach rozgrywki.</p>
-  </div>
+<section class="archive" id="archive">
+<div class="archive-head"><strong>ROOT DIRECTORY // ARCHIVE_01</strong><span class="stamp">RESTRICTED ACCESS</span></div>
+<h2>UKRYTE <span style="color:var(--orange)">DOKUMENTY</span></h2>
+<p class="archive-intro">Trzy pliki zostały odzyskane z uszkodzonego katalogu. Odczytaj wskazówki i znajdź klucze dostępu. Każdy dokument zawiera trop prowadzący dalej.</p>
+<div class="files">
+<article class="file"><div class="file-id">FILE_001 // EDISON</div><h3>Rejestr szkoły</h3><p>Niekompletny wpis dotyczący powstania Edison School. Klucz to rok założenia placówki.</p><button type="button" data-open="file1">OTWÓRZ DOKUMENT</button></article>
+<article class="file"><div class="file-id">FILE_002 // COMPANY</div><h3>Nowy podmiot</h3><p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p><button type="button" data-open="file2">OTWÓRZ DOKUMENT</button></article>
+<article class="file"><div class="file-id">FILE_003 // UNKNOWN</div><h3>Nieznany sygnał</h3><p>Plik bez przypisanego działu. Wskazówka znajduje się w poprzednim dokumencie.</p><button type="button" data-open="file3">OTWÓRZ DOKUMENT</button></article>
+</div>
+<div class="terminal">
+<div class="terminal-title">ARCHIVE TERMINAL // ENTER ACCESS KEY</div>
+<div class="entry"><input id="code" maxlength="24" autocomplete="off" placeholder="WPROWADŹ KLUCZ DOSTĘPU"><button id="submit" type="button">ODCZYTAJ PLIK</button></div>
+<div class="output" id="output" aria-live="polite">SYSTEM: Oczekiwanie na klucz dostępu...</div>
+<div class="progress" id="progress">UNLOCKED: 0 / 3 FILES</div>
+</div>
+<p class="note">UWAGA: To fikcyjna gra ARG. Wszystkie zagadki rozwiązuj na tej stronie. Nie szukaj prywatnych danych ani nie kontaktuj się z prawdziwymi osobami.</p>
 </section>
-\n<section class="section" id="links"><div class="eyebrow">ZNAJDŹ MNIE</div><h2>Przydatne <span class="orange">linki</span></h2><div class="cards"><article class="card"><h3>GameJolt</h3><p>Robot's School i aktualności o grze.</p><a class="orange" href="https://gamejolt.com/games/Robotsschool/1002439" target="_blank" rel="noopener">Otwórz GameJolt ↗</a></article><article class="card"><h3>YouTube</h3><p>Filmy na kanale Szymee.</p><a class="orange" href="https://www.youtube.com/@Szymee" target="_blank" rel="noopener">Otwórz YouTube ↗</a></article><article class="card"><h3>Strona Szymee</h3><p>Oficjalne miejsce moich projektów.</p><a class="orange" href="#home">Wróć na górę ↑</a></article></div></section>
-</main><footer class="footer"><span>© Szymee • Oficjalna strona</span><span>Gry • YouTube • Projekty <b>●</b></span></footer>
-
+<section class="bottom" id="about">
+<article><div class="section-label">SYSTEM NOTE // 001</div><h3>O ARCHIWUM</h3><p>Archiwum będzie rozwijane wraz z kolejnymi projektami Szymee. Nowe wpisy, pliki i zagadki mogą pojawiać się bez wcześniejszego ogłoszenia.</p></article>
+<article id="links"><div class="section-label">EXTERNAL CONNECTIONS</div><h3>POZA ARCHIWUM</h3><p>Oficjalne miejsca związane z projektami Szymee. Te łącza prowadzą poza fikcyjną część ARG.</p><p><a class="textlink" href="https://gamejolt.com/games/Robotsschool/1002439" target="_blank" rel="noopener">ROBOT'S SCHOOL // GAMEJOLT ↗</a></p><p><a class="textlink" href="https://www.youtube.com/@Szymee" target="_blank" rel="noopener">SZYmee // YOUTUBE ↗</a></p></article>
+</section>
+</main>
+<footer><span>© SZYmee // INTERACTIVE ARCHIVE</span><span>CONNECTION LOGGED // SZ-001</span></footer>
 <script>
 (function(){
-  const files = {
-    file1: {code:"1960", title:"REJESTR EDISON SCHOOL", body:"ZAPIS ODCZYTANY. Edison School powstała w 1960 roku.\n\nDOPISEK: W archiwum pojawia się nazwa nowej firmy. Sprawdź rok jej założenia. Wpisz go jako następny klucz."},
-    file2: {code:"1981", title:"ROBOT'S COMPANY // AKTA", body:"DOSTĘP PRZYZNANY. Robot's Company powstała w 1981 roku.\n\nOSTRZEŻENIE: Wykryto protokół R-REVIVAL. Status: OCZEKUJE.\n\nKolejny klucz jest zapisany przy numerze robota, który jako pierwszy pojawia się w szkolnych raportach."},
-    file3: {code:"001", title:"PROTOKÓŁ R-REVIVAL", body:"PLIK ODCZYTANY. PROTOKÓŁ R-REVIVAL: SYGNAŁ POTWIERDZONY.\n\nW archiwum znaleziono ślad prowadzący poza Edison School. Następny dokument zostanie dodany w kolejnej aktualizacji strony.\n\nKONIEC ZAPISU."}
-  };
-  const input=document.getElementById("arg-code"), output=document.getElementById("arg-output"), progress=document.getElementById("arg-progress");
-  if(!input||!output||!progress)return;
-  const unlocked=new Set(JSON.parse(localStorage.getItem("szymee_arg_unlocked")||"[]"));
-  function refresh(){progress.textContent="ODKRYTE PLIKI: "+unlocked.size+" / 3";document.querySelectorAll("[data-arg-open]").forEach(b=>{const f=files[b.dataset.argOpen];b.textContent=unlocked.has(b.dataset.argOpen)?"OTWÓRZ PONOWNIE":"SPRAWDŹ PLIK";});}
-  function reveal(id){const f=files[id];if(!f||!unlocked.has(id)){output.textContent="SYSTEM: Plik zablokowany. Najpierw odnajdź właściwy klucz.";return;}output.textContent="> "+f.title+"\n\n"+f.body;}
-  document.querySelectorAll("[data-arg-open]").forEach(b=>b.addEventListener("click",()=>reveal(b.dataset.argOpen)));
-  function submit(){const code=input.value.trim().toUpperCase();const found=Object.keys(files).find(id=>files[id].code===code);if(!found){output.textContent="BŁĄD: Nieprawidłowy klucz. Sprawdź wskazówki w archiwum.";return;}if(!unlocked.has(found)){unlocked.add(found);localStorage.setItem("szymee_arg_unlocked",JSON.stringify([...unlocked]));}refresh();reveal(found);input.value="";}
-  document.getElementById("arg-submit").addEventListener("click",submit);
-  input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
-  refresh();
+const files={
+file1:{code:"1960",title:"FILE_001 // REJESTR EDISON SCHOOL",body:"DOSTĘP PRZYZNANY.\n\nEdison School została założona w 1960 roku.\n\nDOPISEK: W dokumentach pojawia się nazwa Robot's Company. Odszukaj rok jej założenia. Wpisz go jako kolejny klucz."},
+file2:{code:"1981",title:"FILE_002 // ROBOT'S COMPANY",body:"DOSTĘP PRZYZNANY.\n\nRobot's Company powstała w 1981 roku.\n\nOSTRZEŻENIE: Wykryto protokół R-REVIVAL. Status: OCZEKUJE.\n\nKolejny klucz to numer pierwszego robota w szkolnych raportach."},
+file3:{code:"001",title:"FILE_003 // PROTOKÓŁ R-REVIVAL",body:"PLIK ODCZYTANY.\n\nPROTOKÓŁ R-REVIVAL: SYGNAŁ POTWIERDZONY.\n\nWykryto ślad prowadzący poza Edison School. Kolejny dokument pojawi się w następnej aktualizacji archiwum.\n\nKONIEC ZAPISU."}
+};
+const input=document.getElementById("code"),output=document.getElementById("output"),progress=document.getElementById("progress");
+if(!input||!output||!progress)return;
+let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem("szymee_arg_unlocked")||"[]");if(!Array.isArray(unlocked))unlocked=[];}catch(e){unlocked=[];}
+function refresh(){progress.textContent="UNLOCKED: "+unlocked.length+" / 3 FILES";document.querySelectorAll("[data-open]").forEach(b=>b.textContent=unlocked.includes(b.dataset.open)?"OTWÓRZ PONOWNIE":"OTWÓRZ DOKUMENT");}
+function show(id){if(!unlocked.includes(id)){output.textContent="SYSTEM ERROR: PLIK ZABLOKOWANY. ODNAJDŹ KLUCZ DOSTĘPU.";return;}output.textContent="> "+files[id].title+"\n\n"+files[id].body;}
+function submit(){const key=input.value.trim().toUpperCase();const id=Object.keys(files).find(k=>files[k].code===key);if(!id){output.textContent="ACCESS DENIED: NIEPRAWIDŁOWY KLUCZ. SPRAWDŹ WSKAZÓWKI.";return;}if(!unlocked.includes(id)){unlocked.push(id);try{localStorage.setItem("szymee_arg_unlocked",JSON.stringify(unlocked));}catch(e){}}refresh();show(id);input.value="";}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.open)));
+document.getElementById("submit").addEventListener("click",submit);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
+refresh();
 })();
 </script>
-\n</body></html>
+</body>
+</html>
