@@ -133,12 +133,12 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
       <b>PRIVATE DOCUMENTS // ACCOUNT: EDWARD_EDISON</b>
       <p>Archiwum osobiste dyrektora. Ostatnia synchronizacja: 1971.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-       <button onclick="showDocument('diary')">📄 EDWARD_DIARY.txt</button>
-       <button onclick="showDocument('history')">📄 SCHOOL_HISTORY.dat</button>
-       <button onclick="showDocument('file001')">🔒 FILE_001.dat</button>
-       <button onclick="showDocument('lastlogin')">📄 LAST_LOGIN.log</button>
+       <a class="archive-download" href="/szymee-website/documents/EDWARD_DIARY.txt" download="EDWARD_DIARY.txt">⬇ EDWARD_DIARY.txt</a>
+       <a class="archive-download" href="/szymee-website/documents/SCHOOL_HISTORY.txt" download="SCHOOL_HISTORY.txt">⬇ SCHOOL_HISTORY.txt</a>
+       <a class="archive-download" href="/szymee-website/documents/FILE_001.txt" download="FILE_001.txt">🔒 FILE_001.txt</a>
+       <a class="archive-download" href="/szymee-website/documents/LAST_LOGIN.txt" download="LAST_LOGIN.txt">⬇ LAST_LOGIN.txt</a>
       </div>
-      <div class="terminal-output" id="documentViewer" style="margin-top:14px;color:#a8d994">WYBIERZ DOKUMENT, ABY OTWORZYĆ.</div>
+      <div class="terminal-output" style="margin-top:14px;color:#a8d994">WYBIERZ DOKUMENT, ABY POBRAĆ GO NA KOMPUTER.</div>
      </div>
     </div>
     <div class="window" id="cameraWindow" hidden>
