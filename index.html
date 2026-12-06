@@ -79,6 +79,7 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
     <button class="desktop-icon" onclick="openWindow('systemWindow')"><span class="glyph">⚙</span>USTAWIENIA</button>
     <button class="desktop-icon" onclick="openWindow('signalWindow')"><span class="glyph">◉</span>SYGNAŁ</button>
     <button class="desktop-icon" onclick="openWindow('helpWindow')"><span class="glyph">?</span>POMOC</button>
+    <button class="desktop-icon" onclick="openWindow('cameraWindow')"><span class="glyph">📷</span>CAMERA <span style="font-size:9px;color:#f28a35">[LOCKED]</span></button>
     <div class="window" id="terminalWindow" hidden>
      <div class="window-title"><span>TERMINAL.EXE</span><button onclick="closeWindow('terminalWindow')">×</button></div>
      <div class="window-body"><div>EDISON OS COMMAND LINE<br>Wpisz HELP, aby wyświetlić polecenia.</div><div class="terminal-output" id="terminalOutput">> SYSTEM GOTOWY.<br>> OCZEKIWANIE NA POLECENIE...</div><input id="command" placeholder="Wpisz polecenie..." autocomplete="off"><button onclick="runCommand()">WYKONAJ</button></div>
@@ -94,6 +95,10 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
     <div class="window" id="helpWindow" hidden>
      <div class="window-title"><span>POMOC SYSTEMOWA</span><button onclick="closeWindow('helpWindow')">×</button></div>
      <div class="window-body"><b>EDISON OS // POMOC</b><p>Wybierz ikonę na pulpicie, aby uruchomić program.</p><p>Terminal przyjmuje komendy systemowe. Nie wszystkie polecenia są dostępne.</p><button onclick="closeWindow('helpWindow')">ZAMKNIJ</button></div>
+    </div>
+    <div class="window" id="cameraWindow" hidden>
+     <div class="window-title"><span>CAMERA.EXE</span><button onclick="closeWindow('cameraWindow')">×</button></div>
+     <div class="window-body"><b>CAMERA SYSTEM</b><p style="color:#9a4b2d">ACCESS DENIED // SYSTEM LOCKED</p><p>Monitoring Edison School jest obecnie niedostępny.</p><p>Wymagany dostęp: CHAPTER 1 RELEASE</p><p>STATUS: WAITING FOR AUTHORIZATION</p><button onclick="closeWindow('cameraWindow')">ZAMKNIJ</button></div>
     </div>
    </div>
    <div class="taskbar"><button class="start-button" onclick="openWindow('systemWindow')">EDISON</button><span class="task-label">SYSTEM GOTOWY</span><span class="task-label" id="clock">CH1 // 1996</span></div>
