@@ -177,7 +177,9 @@ const browserPages={
 let browserHistory=[];
 let browserIndex=-1;
 function browserNavigate(address,save=true){
- let a=address.trim().toLowerCase();\n a=a.replace('https://','').replace('http://','');\n if(a.endsWith('/'))a=a.slice(0,-1);
+ let a=address.trim().toLowerCase();
+ a=a.replace('https://','').replace('http://','');
+ if(a.endsWith('/'))a=a.slice(0,-1);
  const page=document.getElementById('browserPage');
  const status=document.getElementById('browserStatus');
  if(!a)return;
