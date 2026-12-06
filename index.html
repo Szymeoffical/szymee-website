@@ -70,7 +70,8 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 
 /* CHAPTER 1 COMPUTER ACCESS SCREEN */
 body.locked{overflow:hidden}
-body.locked>:not(.login-screen){visibility:hidden!important}\nbody.locked .login-screen{display:grid!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
+body.locked>:not(.login-screen){visibility:hidden!important}
+body.locked .login-screen{display:grid!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
 .login-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#1b2419 0%,#090c08 58%,#030403 100%)}
 .computer{width:min(720px,100%);border:1px solid #53634a;background:#090d08;padding:clamp(20px,5vw,46px);box-shadow:0 0 0 8px #111710,0 0 0 9px #53634a,0 25px 100px #000;position:relative}
 .computer:before{content:"EDISON SCHOOL // COMPUTER TERMINAL";display:block;color:#ff7417;font-size:11px;letter-spacing:3px;border-bottom:1px solid #35412f;padding-bottom:17px;margin-bottom:32px}
@@ -86,9 +87,37 @@ body.locked>:not(.login-screen){visibility:hidden!important}\nbody.locked .login
 .login-foot{border-top:1px dashed #35412f;padding-top:16px;margin-top:25px;color:#667060;font-size:9px;letter-spacing:2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .login-screen[hidden]{display:none!important}
 @media(max-width:520px){.login-entry{flex-direction:column}.login-entry button{padding:14px}.monitor-status{font-size:8px}}
+
+/* RETRO EDISON SCHOOL CRT COMPUTER */
+.login-screen{background:radial-gradient(ellipse at center,#565b4a 0%,#252a20 55%,#11140f 100%)}
+.computer{width:min(760px,100%);padding:clamp(25px,5vw,54px);border:0;border-radius:22px 22px 34px 34px;background:linear-gradient(145deg,#e1d8bd,#b9ae91 58%,#8e856e);box-shadow:inset 4px 4px 8px #fff8df,inset -7px -8px 13px #625d4c,0 0 0 2px #746e5b,0 24px 70px #000b; color:#d5dfc9}
+.computer:before{content:"EDISON SCHOOL  •  MODEL ES-1996";color:#5d5a48;border:0;border-bottom:1px solid #827a63;padding:0 4px 13px;margin:0 0 22px;font-size:10px;letter-spacing:3px}
+.computer:after{content:"● POWER";position:absolute;bottom:15px;right:30px;color:#3e6d35;font-size:9px;letter-spacing:2px;text-shadow:0 0 7px #7fbd61}
+.monitor-status{background:#090e09;border:12px solid #3b4034;border-bottom-width:17px;border-radius:18px 18px 28px 28px;padding:12px 15px 0;margin:0 0 0;color:#8fb37f;font-size:9px;box-shadow:inset 0 0 22px #000}
+.login-title{font-family:Consolas,"Courier New",monospace;color:#a6d38e;text-shadow:0 0 9px #79bd63;letter-spacing:1px;font-size:clamp(25px,5vw,40px);margin-top:24px}
+.login-copy{color:#9cb394;font-size:12px}
+.login-label{color:#a6d38e}
+.login-entry input{background:#030803;border:1px solid #48633f;color:#b5e39e;box-shadow:inset 0 0 14px #000; border-radius:2px}
+.login-entry button{background:linear-gradient(#e0d6b9,#aaa080);border:1px solid #6f684f;color:#302f24;font-weight:bold}
+.login-error{color:#ff896e}
+.login-foot{border-color:#65735b;color:#6b7561}
+@media(max-width:520px){.computer{border-radius:14px;padding:20px}.monitor-status{border-width:8px 8px 12px}}
+
 </style>
 </head>
-<body class="locked">\n<section class="login-screen" id="loginScreen" aria-label="Logowanie do komputera">\n  <div class="computer">\n    <div class="monitor-status"><span>POWER: ON</span><span>USER: UNKNOWN</span><span>SECURITY: LOCKED</span></div>\n    <p class="kicker">BOOT SEQUENCE // CHAPTER 1</p>\n    <h1 class="login-title">EDISON <span style="color:var(--orange)">TERMINAL</span></h1>\n    <p class="login-copy">Komputer szkolny został zablokowany. Wprowadź hasło dostępu, aby uruchomić archiwum Rozdziału 1.</p>\n    <label class="login-label" for="computerPassword">ENTER PASSWORD</label>\n    <div class="login-entry"><input id="computerPassword" type="password" autocomplete="off" placeholder="WPROWADŹ HASŁO" autofocus><button type="button" onclick="unlockComputer()">ZALOGUJ</button></div>\n    <div class="login-error" id="loginError" role="status"></div>\n    <div class="login-foot"><span>EDISON SCHOOL // INTERNAL SYSTEM</span><span>BUILD 01.001</span></div>\n  </div>\n</section>
+<body class="locked">
+<section class="login-screen" id="loginScreen" aria-label="Logowanie do komputera">
+  <div class="computer">
+    <div class="monitor-status"><span>POWER: ON</span><span>USER: UNKNOWN</span><span>SECURITY: LOCKED</span></div>
+    <p class="kicker">BOOT SEQUENCE // CHAPTER 1</p>
+    <h1 class="login-title">EDISON <span style="color:var(--orange)">TERMINAL</span></h1>
+    <p class="login-copy">Komputer szkolny został zablokowany. Wprowadź hasło dostępu, aby uruchomić archiwum Rozdziału 1.</p>
+    <label class="login-label" for="computerPassword">ENTER PASSWORD</label>
+    <div class="login-entry"><input id="computerPassword" type="password" autocomplete="off" placeholder="WPROWADŹ HASŁO" autofocus><button type="button" onclick="unlockComputer()">ZALOGUJ</button></div>
+    <div class="login-error" id="loginError" role="status"></div>
+    <div class="login-foot"><span>EDISON SCHOOL // INTERNAL SYSTEM</span><span>BUILD 01.001</span></div>
+  </div>
+</section>
 <header class="top">
 <a class="brand" href="#home">SZYmee<small>// ARCHIVE</small></a>
 <nav><a href="#archive">ARCHIWUM</a><a href="#about">SYSTEM</a><a href="#links">ZEWNĘTRZNE ŁĄCZA</a></nav>
@@ -198,5 +227,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(input) input.addEventListener('keydown',e=>{if(e.key==='Enter')runTerminal();});
 });
 </script>
-\n</body>
+
+</body>
 </html>
