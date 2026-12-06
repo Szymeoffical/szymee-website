@@ -116,7 +116,10 @@ button,input{font:inherit}.computer{width:min(1120px,100%);position:relative;pad
 <div class="stand"></div><div class="base"></div>
 </div>
 <script>
-let systemSeconds=8*60*60;\nfunction updateSystemClock(){const h=String(Math.floor(systemSeconds/3600)%24).padStart(2,'0');const m=String(Math.floor(systemSeconds/60)%60).padStart(2,'0');const s=String(systemSeconds%60).padStart(2,'0');const clock=document.getElementById('clock');if(clock)clock.textContent='20.03.1996  '+h+':'+m+':'+s;systemSeconds=(systemSeconds+1)%86400;}\nsetInterval(updateSystemClock,1000);\nfunction showLogin(){document.getElementById('boot').hidden=true;document.getElementById('login').hidden=false;document.getElementById('password').focus()}
+let systemSeconds=8*60*60;
+function updateSystemClock(){const h=String(Math.floor(systemSeconds/3600)%24).padStart(2,'0');const m=String(Math.floor(systemSeconds/60)%60).padStart(2,'0');const s=String(systemSeconds%60).padStart(2,'0');const clock=document.getElementById('clock');if(clock)clock.textContent='20.03.1996  '+h+':'+m+':'+s;systemSeconds=(systemSeconds+1)%86400;}
+setInterval(updateSystemClock,1000);
+function showLogin(){document.getElementById('boot').hidden=true;document.getElementById('login').hidden=false;document.getElementById('password').focus()}
 function login(){const p=document.getElementById('password');const e=document.getElementById('error');const account=document.getElementById('account').value;if(account==='EDWARD'){e.textContent='ACCESS DENIED // ACCOUNT INACTIVE // ADMINISTRATOR CREDENTIALS UNKNOWN';p.value='';p.focus();return;}if(p.value.trim().toUpperCase()==='CH1'){document.getElementById('login').hidden=true;document.getElementById('desktop').hidden=false;}else{e.textContent='ACCESS DENIED // NIEPRAWIDŁOWE HASŁO';p.value='';p.focus()}}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function openWindow(id){document.getElementById(id).hidden=false}
