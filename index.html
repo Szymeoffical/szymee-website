@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 
 /* CHAPTER 1 COMPUTER ACCESS SCREEN */
 body.locked{overflow:hidden}
-body.locked>.top,body.locked>main,body.locked>footer{visibility:hidden}
+body.locked>:not(.login-screen){visibility:hidden!important}\nbody.locked .login-screen{display:grid!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
 .login-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#1b2419 0%,#090c08 58%,#030403 100%)}
 .computer{width:min(720px,100%);border:1px solid #53634a;background:#090d08;padding:clamp(20px,5vw,46px);box-shadow:0 0 0 8px #111710,0 0 0 9px #53634a,0 25px 100px #000;position:relative}
 .computer:before{content:"EDISON SCHOOL // COMPUTER TERMINAL";display:block;color:#ff7417;font-size:11px;letter-spacing:3px;border-bottom:1px solid #35412f;padding-bottom:17px;margin-bottom:32px}
@@ -84,7 +84,7 @@ body.locked>.top,body.locked>main,body.locked>footer{visibility:hidden}
 .login-entry button{border:1px solid #a35420;background:#281407;color:#ffc18d;padding:0 18px;font-size:10px;letter-spacing:2px;cursor:pointer}
 .login-error{min-height:24px;color:#ff805c;font-size:11px;margin-top:13px;letter-spacing:1px}
 .login-foot{border-top:1px dashed #35412f;padding-top:16px;margin-top:25px;color:#667060;font-size:9px;letter-spacing:2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.login-screen[hidden]{display:none}
+.login-screen[hidden]{display:none!important}
 @media(max-width:520px){.login-entry{flex-direction:column}.login-entry button{padding:14px}.monitor-status{font-size:8px}}
 </style>
 </head>
