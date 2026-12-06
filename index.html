@@ -76,19 +76,7 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 <section class="archive" id="archive">
 <div class="archive-head"><strong>ROOT DIRECTORY // ARCHIVE_01</strong><span class="stamp">RESTRICTED ACCESS</span></div>
 <h2>UKRYTE <span style="color:var(--orange)">DOKUMENTY</span></h2>
-<p class="archive-intro">Trzy pliki zostały odzyskane z uszkodzonego katalogu. Odczytaj wskazówki i znajdź klucze dostępu. Każdy dokument zawiera trop prowadzący dalej.</p>
-<div class="files">
-<article class="file"><div class="file-id">FILE_001 // EDISON</div><h3>Rejestr szkoły</h3><p>Niekompletny wpis dotyczący powstania Edison School. Klucz to rok założenia placówki.</p><button type="button" data-open="file1">OTWÓRZ DOKUMENT</button></article>
-<article class="file"><div class="file-id">FILE_002 // COMPANY</div><h3>Nowy podmiot</h3><p>W archiwum pojawia się nazwa firmy. Odszukaj rok jej założenia.</p><button type="button" data-open="file2">OTWÓRZ DOKUMENT</button></article>
-<article class="file"><div class="file-id">FILE_003 // UNKNOWN</div><h3>Nieznany sygnał</h3><p>Plik bez przypisanego działu. Wskazówka znajduje się w poprzednim dokumencie.</p><button type="button" data-open="file3">OTWÓRZ DOKUMENT</button></article>
-</div>
-<div class="terminal">
-<div class="terminal-title">ARCHIVE TERMINAL // ENTER ACCESS KEY</div>
-<div class="entry"><input id="code" maxlength="24" autocomplete="off" placeholder="WPROWADŹ KLUCZ DOSTĘPU"><button id="submit" type="button">ODCZYTAJ PLIK</button></div>
-<div class="output" id="output" aria-live="polite">SYSTEM: Oczekiwanie na klucz dostępu...</div>
-<div class="progress" id="progress">UNLOCKED: 0 / 3 FILES</div>
-</div>
-<p class="note">UWAGA: To fikcyjna gra ARG. Wszystkie zagadki rozwiązuj na tej stronie. Nie szukaj prywatnych danych ani nie kontaktuj się z prawdziwymi osobami.</p>
+<p class="archive-intro">Katalog jest obecnie niedostępny. Nowe materiały i wskazówki pojawią się w archiwum w kolejnych aktualizacjach.</p>
 </section>
 <section class="bottom" id="about">
 <article><div class="section-label">SYSTEM NOTE // 001</div><h3>O ARCHIWUM</h3><p>Archiwum będzie rozwijane wraz z kolejnymi projektami Szymee. Nowe wpisy, pliki i zagadki mogą pojawiać się bez wcześniejszego ogłoszenia.</p></article>
@@ -96,24 +84,6 @@ footer{border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-co
 </section>
 </main>
 <footer><span>© SZYmee // INTERACTIVE ARCHIVE</span><span>CONNECTION LOGGED // SZ-001</span></footer>
-<script>
-(function(){
-const files={
-file1:{code:"1960",title:"FILE_001 // REJESTR EDISON SCHOOL",body:"DOSTĘP PRZYZNANY.\n\nEdison School została założona w 1960 roku.\n\nDOPISEK: W dokumentach pojawia się nazwa Robot's Company. Odszukaj rok jej założenia. Wpisz go jako kolejny klucz."},
-file2:{code:"1981",title:"FILE_002 // ROBOT'S COMPANY",body:"DOSTĘP PRZYZNANY.\n\nRobot's Company powstała w 1981 roku.\n\nOSTRZEŻENIE: Wykryto protokół R-REVIVAL. Status: OCZEKUJE.\n\nKolejny klucz to numer pierwszego robota w szkolnych raportach."},
-file3:{code:"001",title:"FILE_003 // PROTOKÓŁ R-REVIVAL",body:"PLIK ODCZYTANY.\n\nPROTOKÓŁ R-REVIVAL: SYGNAŁ POTWIERDZONY.\n\nWykryto ślad prowadzący poza Edison School. Kolejny dokument pojawi się w następnej aktualizacji archiwum.\n\nKONIEC ZAPISU."}
-};
-const input=document.getElementById("code"),output=document.getElementById("output"),progress=document.getElementById("progress");
-if(!input||!output||!progress)return;
-let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem("szymee_arg_unlocked")||"[]");if(!Array.isArray(unlocked))unlocked=[];}catch(e){unlocked=[];}
-function refresh(){progress.textContent="UNLOCKED: "+unlocked.length+" / 3 FILES";document.querySelectorAll("[data-open]").forEach(b=>b.textContent=unlocked.includes(b.dataset.open)?"OTWÓRZ PONOWNIE":"OTWÓRZ DOKUMENT");}
-function show(id){if(!unlocked.includes(id)){output.textContent="SYSTEM ERROR: PLIK ZABLOKOWANY. ODNAJDŹ KLUCZ DOSTĘPU.";return;}output.textContent="> "+files[id].title+"\n\n"+files[id].body;}
-function submit(){const key=input.value.trim().toUpperCase();const id=Object.keys(files).find(k=>files[k].code===key);if(!id){output.textContent="ACCESS DENIED: NIEPRAWIDŁOWY KLUCZ. SPRAWDŹ WSKAZÓWKI.";return;}if(!unlocked.includes(id)){unlocked.push(id);try{localStorage.setItem("szymee_arg_unlocked",JSON.stringify(unlocked));}catch(e){}}refresh();show(id);input.value="";}
-document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.open)));
-document.getElementById("submit").addEventListener("click",submit);
-input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
-refresh();
-})();
-</script>
+
 </body>
 </html>
